@@ -52,3 +52,10 @@ body.reference-preview .shelf{background:var(--green)}body.reference-preview .ma
 .archive-options{border:2px solid var(--gold);padding:1rem;margin:1rem 0}.archive-options label{display:block;padding:.4rem 0;cursor:pointer}.archive-options input{accent-color:var(--green);margin-right:.5rem}
 #epilogue .record h3{text-align:left;font-size:1.6rem}#digital-reflection{border-left:4px solid var(--green);padding-left:1rem}
 @media(max-width:750px){.reference-preview .book-shell::before,.reference-preview .book-shell::after{width:32px;height:32px}.decision{padding:.75rem}.archive-options{padding:.75rem}}
+
+/* Reference-only botanical divider and individual folio corner crops. */
+.reference-preview .hero .rule{width:min(220px,90%);max-width:220px;margin:auto;aspect-ratio:178/37;height:auto;background-size:791.01% 2854.05%;background-position:22.76% 79.39%}
+.reference-preview .book-shell::before,.reference-preview .book-shell::after{width:70px;height:auto;aspect-ratio:101/87;background-size:1394.06% 1213.79%;background-position:63.66% 34.47%}
+.reference-preview .book-shell::after{transform:rotate(180deg)}
+.reference-preview .manuscript-divider{width:min(180px,90%);aspect-ratio:182/47;margin:1rem auto;background:url('../ornaments.png') no-repeat;background-size:773.63% 2246.8%;background-position:22.76% 98.61%;color:transparent}
+@media(max-width:750px){.reference-preview .book-shell::before,.reference-preview .book-shell::after{width:36px}.reference-preview .hero .rule{max-width:170px}}

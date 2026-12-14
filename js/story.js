@@ -81,3 +81,41 @@ window.CHRONICLE=[
     "alt": "[Write descriptive alternative text for your artwork.]"
   }
 ];
+
+/* Author these original decision outcomes and document records before submitting. */
+window.CHRONICLE_CHOICES=[
+  {
+    "label": "Submit under her own name",
+    "result": "[Write the possible consequence in your own words.]"
+  },
+  {
+    "label": "Ask Adrian to present it",
+    "result": "[Write the possible consequence in your own words.]"
+  },
+  {
+    "label": "Delay and seek an independent witness",
+    "result": "[Write the possible consequence in your own words.]"
+  }
+];
+window.CHRONICLE_EVIDENCE=[
+  [
+    "Inheritance decree",
+    "[Write your original document excerpt and context.]"
+  ],
+  [
+    "Original manuscript",
+    "[Write your original document excerpt and context.]"
+  ],
+  [
+    "Private correspondence",
+    "[Write your original document excerpt and context.]"
+  ],
+  [
+    "Personal record",
+    "[Write your original document excerpt and context.]"
+  ],
+  [
+    "University publication",
+    "[Write your original document excerpt and context.]"
+  ]
+];
