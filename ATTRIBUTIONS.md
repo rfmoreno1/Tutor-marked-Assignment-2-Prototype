@@ -1,6 +1,13 @@
 # Attribution log
 
-No external artwork, audio or fonts are bundled. Add each asset's title, creator, source, license or permission, and changes here. Use original or appropriately licensed non-AI media only.
+## AI reference material — not permitted in submitted work
+The root files characters.png, backgrounds.png, ornaments.png and storyboard.png are AI-generated planning images uploaded by the student. They are displayed only in the explicitly labeled ?preview=1 mode and should be removed along with that mode before submission.
+
+## Fonts
+UnifrakturMaguntia, IM Fell English SC and EB Garamond are requested through Google Fonts. Verify the applicable font licenses before final submission.
+
+## Original/third-party permitted assets
+Record title, creator, source, license or permission, and changes here. The student supplies original narrative and creative assets.
 
 ## AI assistance
-ChatGPT assisted with starter code and planning wireframes; student to create final creative material and verify all code and sources.
+ChatGPT assisted with coding, planning and visual references. Review and verify the final work.
