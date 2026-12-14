@@ -1,5 +1,6 @@
 'use strict';
-const story=window.CHRONICLE;
+const referencePreview=new URLSearchParams(location.search).get('preview')==='1';
+const story=referencePreview?window.PREVIEW_STORY:window.CHRONICLE;
 const chapters=story.map(scene=>scene.title);
 const roman=['I','II','III','IV','V','VI','VII','VIII'];
 const tabs=[...document.querySelectorAll('[role=tab]')];
@@ -25,6 +26,9 @@ function showChapter(i,scroll=false){
  else setOriginal(slot,scene.image,scene.alt);
  document.querySelector('#reading-progress').textContent='Scene '+(active+1)+' of '+chapters.length;
  document.querySelector('#chapter-document').open=false;
+ document.querySelector('#decision').hidden=active!==4;
+ document.querySelector('#choice-result').textContent='';
+ document.querySelectorAll('#choice-buttons button').forEach(b=>b.setAttribute('aria-pressed','false'));
  document.querySelector('#prev').disabled=active===0;
  document.querySelector('#next').textContent=active===chapters.length-1?'Explore archive':'Continue reading';
  const selected=active<1?0:active<3?1:active<5?2:3;
@@ -42,7 +46,6 @@ cards.forEach((c,i)=>c.addEventListener('toggle',()=>{if(c.open)examined.add(i);
 compare.addEventListener('click',()=>{comparison.hidden=!comparison.hidden;compare.setAttribute('aria-expanded',String(!comparison.hidden));});
 document.querySelector('#reset').addEventListener('click',()=>{cards.forEach(c=>c.open=false);examined.clear();comparison.hidden=true;compare.setAttribute('aria-expanded','false');update();});
 // The AI sheets are only displayed in an explicitly requested planning preview.
-const referencePreview=new URLSearchParams(location.search).get('preview')==='1';
 const storyCrops=[[73,209,290,233],[396,209,288,233],[720,209,288,233],[1043,209,288,233],[73,541,290,233],[396,541,288,233],[720,541,288,233],[1043,541,288,233]];
 const backgroundCrops=[[30,193,328,279],[1050,549,328,277]];
 const portraitCrops=[[12,99,164,362],[362,103,151,359],[717,99,149,363],[1039,99,147,364]];
@@ -50,4 +53,21 @@ function applyCrop(el,file,[x,y,w,h]){el.classList.add('reference-art');el.style
 const imageVersions=new WeakMap();
 function setOriginal(el,path,alt){const token=(imageVersions.get(el)||0)+1;imageVersions.set(el,token);el.querySelectorAll('img').forEach(img=>img.remove());const label=el.querySelector('span');if(label)label.hidden=false;const img=new Image();img.alt=alt;img.onload=()=>{if(imageVersions.get(el)!==token)return;if(label)label.hidden=true;else el.textContent='';el.appendChild(img);};img.src=path;}
 if(referencePreview){document.body.classList.add('reference-preview');document.querySelector('#preview-notice').hidden=false;document.querySelectorAll('.landscape').forEach((el,i)=>applyCrop(el,'backgrounds.png',backgroundCrops[i]));document.querySelectorAll('.portrait').forEach((el,i)=>applyCrop(el,'characters.png',portraitCrops[i]));document.querySelectorAll('.thumbnail').forEach((el,i)=>applyCrop(el,'storyboard.png',storyCrops[i]));}else{document.querySelectorAll('.landscape').forEach((el,i)=>setOriginal(el,'assets/images/'+['valemont','aurelia'][i]+'.png',['Kingdom of Valemont','Republic of Aurelia'][i]));document.querySelectorAll('.portrait').forEach((el,i)=>setOriginal(el,'assets/images/'+['eleanor','celeste','adrian','laurent'][i]+'.png',['Eleanor','Celeste','Adrian','Professor Laurent'][i]));document.querySelectorAll('.thumbnail').forEach((el,i)=>setOriginal(el,story[i].image,'Scene '+(i+1)+': '+story[i].title));}
+const decisionOptions=referencePreview?window.PREVIEW_CHOICES:[{label:'Submit under her own name',result:'[Write the possible consequence in your own words.]'},{label:'Ask Adrian to present it',result:'[Write the possible consequence in your own words.]'},{label:'Delay and seek an independent witness',result:'[Write the possible consequence in your own words.]'}];
+const choiceBox=document.querySelector('#choice-buttons');
+decisionOptions.forEach((option,i)=>{const b=document.createElement('button');b.type='button';b.textContent=option.label;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{choiceBox.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector('#choice-result').textContent=option.result;});choiceBox.appendChild(b);});
+document.querySelector('#clear-choice').addEventListener('click',()=>{choiceBox.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));document.querySelector('#choice-result').textContent='';});
+function updateDigital(mode){const context=mode==='context';document.querySelector('#digital-input').textContent=context?'Official record plus manuscript, correspondence and documented contributions.':'Official attribution alone; other contributions not recorded.';document.querySelector('#digital-output').textContent=context?'A contextual account can identify the omitted contribution and distinguish attribution from evidence.':'A system using only this record may reproduce the incomplete attribution.';document.querySelector('#digital-reflection').textContent=context?'More context can support a correction, but human review, consent and accountable procedures still matter.':'An omission may be repeated as if it were neutral historical knowledge. This is a possible feedback mechanism, not a measured AI outcome.';}
+document.querySelectorAll('input[name="archive-mode"]').forEach(input=>input.addEventListener('change',()=>updateDigital(input.value)));updateDigital('official');
+if(referencePreview){
+ document.querySelector('#premise').textContent='Two generations. Two kinds of exclusion. One incomplete history.';
+ document.querySelectorAll('#world article > p:last-child').forEach((p,i)=>p.textContent=['A monarchy in which noble succession is restricted by law; women may manage estates but cannot inherit designated titles.','A republic with formal equality, open education and unequal informal access to academic authority.'][i]);
+ document.querySelectorAll('#characters article > p:last-child').forEach((p,i)=>p.textContent=['A former noblewoman whose estate management is ignored by the succession law.','A scholar who turns practical knowledge into an invention and seeks recognition for her work.','A colleague who exploits his access to academic networks and accepts another person’s credit.','A respected professor who believes in formal equality but reinforces established hierarchies.'][i]);
+ document.querySelectorAll('.evidence details p').forEach((p,i)=>p.textContent=window.PREVIEW_EVIDENCE[i][1]);
+ document.querySelector('#archive article > p').textContent='Examine fictional records and the conditions under which each was created.';
+ document.querySelectorAll('#comparison .record p').forEach((p,i)=>p.textContent=['The gazette lists Adrian as inventor and no other contributor.','The dated notebook, witness notes and presentation agreement support Celeste’s contribution.'][i]);
+ document.querySelector('#comparison > p').textContent='The evidence supports a request for correction, but does not guarantee an institutional remedy.';
+ document.querySelector('#about-analysis').textContent='This fictional draft compares legal exclusion, informal gatekeeping and the role of media in creating institutional memory. The digital archive simulation links these mechanisms to the course readings.';
+ const list=document.createElement('ul');window.PREVIEW_REFERENCES.forEach(r=>{const li=document.createElement('li');li.textContent=r;list.appendChild(li)});document.querySelector('#source-list').replaceWith(list);
+}
 showChapter(0);

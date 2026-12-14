@@ -39,3 +39,16 @@ body.reference-preview .shelf{background:var(--green)}body.reference-preview .ma
 .book.is-turning .page{animation:folio-turn .35s ease-out}@keyframes folio-turn{0%{opacity:.55;transform:translateY(4px)}100%{opacity:1;transform:none}}
 @media(max-width:750px){main{padding:1rem}.shelf{padding:.65rem}.shelf a{font-size:1rem;padding:.35rem}.tabs{padding:0 .25rem;gap:3px}.tabs button{font-size:.8rem;min-height:44px}.book{padding:7px;gap:8px}.page{padding:1.1rem}.left,.right,#world .parchment:first-child,#world .parchment:last-child{border-radius:4px}.chapter-opening,.right h2{font-size:2.65rem}.parchment{padding:.75rem}.character-grid,.timeline-grid{gap:.7rem}.section-heading{font-size:2.75rem}.story-text::first-letter{font-size:3.4rem}#world .world-grid{padding:7px;gap:8px}.actions{gap:.5rem}.actions button{flex:1}}
 @media(prefers-reduced-motion:reduce){.book.is-turning .page{animation:none}html{scroll-behavior:auto}}
+/* Individual reference ornaments: cropped from the uploaded AI planning sheet, preview only. */
+.reference-preview .book-shell::before,.reference-preview .book-shell::after{content:"";position:absolute;z-index:2;width:58px;height:58px;background:url('../ornaments.png') no-repeat;background-size:1354% 1015%;pointer-events:none}
+.reference-preview .book-shell::before{top:9px;left:9px;background-position:54.1% 35.5%}
+.reference-preview .book-shell::after{right:9px;bottom:15px;background-position:63.7% 35.5%;transform:rotate(180deg)}
+.reference-preview .hero .rule{height:52px;background:url('../ornaments.png') no-repeat;background-size:700% 1800%;background-position:25.4% 81.7%;color:transparent}
+.reference-preview .hero .rule:before,.reference-preview .hero .rule:after{display:none}
+.reference-preview .parchment{border-image:linear-gradient(145deg,#9b6037,#dfb976,#825737) 1}
+.decision{border:2px solid var(--gold);padding:1rem;margin:1rem 0;background:var(--paper)}
+.decision[hidden]{display:none}.decision h3{font-size:1.45rem;margin:0 0 .5rem}
+#choice-buttons{display:grid;gap:.5rem}#choice-buttons button{text-align:left;background:var(--light);color:var(--ink)}#choice-buttons [aria-pressed=true]{background:var(--green);color:var(--light)}#choice-result{margin:.75rem 0;min-height:1em}
+.archive-options{border:2px solid var(--gold);padding:1rem;margin:1rem 0}.archive-options label{display:block;padding:.4rem 0;cursor:pointer}.archive-options input{accent-color:var(--green);margin-right:.5rem}
+#epilogue .record h3{text-align:left;font-size:1.6rem}#digital-reflection{border-left:4px solid var(--green);padding-left:1rem}
+@media(max-width:750px){.reference-preview .book-shell::before,.reference-preview .book-shell::after{width:32px;height:32px}.decision{padding:.75rem}.archive-options{padding:.75rem}}
