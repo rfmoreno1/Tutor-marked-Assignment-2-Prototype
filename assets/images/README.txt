@@ -1,1 +1,1 @@
-Place original or properly licensed non-AI artwork here.
+Original or appropriately licensed non-AI pixel art and decorative assets only. Suggested filenames: cover.png, eleanor.png, celeste.png, adrian.png, laurent.png, valemont.png, aurelia.png, scene-01.png through scene-08.png. Add descriptive alt text and attribution as needed.
