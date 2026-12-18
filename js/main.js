@@ -53,6 +53,20 @@ function applyCrop(el,file,[x,y,w,h]){el.classList.add('reference-art');el.style
 const imageVersions=new WeakMap();
 function setOriginal(el,path,alt){const token=(imageVersions.get(el)||0)+1;imageVersions.set(el,token);el.querySelectorAll('img').forEach(img=>img.remove());const label=el.querySelector('span');if(label)label.hidden=false;const img=new Image();img.alt=alt;img.onload=()=>{if(imageVersions.get(el)!==token)return;if(label)label.hidden=true;else el.textContent='';el.appendChild(img);};img.src=path;}
 if(referencePreview){document.body.classList.add('reference-preview');document.querySelector('#preview-notice').hidden=false;document.querySelectorAll('.landscape').forEach((el,i)=>applyCrop(el,'backgrounds.png',backgroundCrops[i]));document.querySelectorAll('.portrait').forEach((el,i)=>applyCrop(el,'characters.png',portraitCrops[i]));document.querySelectorAll('.thumbnail').forEach((el,i)=>applyCrop(el,'storyboard.png',storyCrops[i]));}else{document.querySelectorAll('.landscape').forEach((el,i)=>setOriginal(el,'assets/images/'+['valemont','aurelia'][i]+'.png',['Kingdom of Valemont','Republic of Aurelia'][i]));document.querySelectorAll('.portrait').forEach((el,i)=>setOriginal(el,'assets/images/'+['eleanor','celeste','adrian','laurent'][i]+'.png',['Eleanor','Celeste','Adrian','Professor Laurent'][i]));document.querySelectorAll('.thumbnail').forEach((el,i)=>setOriginal(el,story[i].image,'Scene '+(i+1)+': '+story[i].title));}
+// The storybook landing page uses the same artwork policy as the rest of the site.
+const heroArt=document.querySelector('#hero-art');
+const journeyArt=[...document.querySelectorAll('.journey-art')];
+if(referencePreview){
+ applyCrop(heroArt,'backgrounds.png',backgroundCrops[0]);
+ applyCrop(journeyArt[0],'storyboard.png',storyCrops[0]);
+ applyCrop(journeyArt[1],'characters.png',portraitCrops[1]);
+ applyCrop(journeyArt[2],'storyboard.png',storyCrops[7]);
+}else{
+ setOriginal(heroArt,'assets/images/valemont.png','');
+ setOriginal(journeyArt[0],story[0].image,'');
+ setOriginal(journeyArt[1],'assets/images/celeste.png','');
+ setOriginal(journeyArt[2],story[7].image,'');
+}
 const decisionOptions=referencePreview?window.PREVIEW_CHOICES:window.CHRONICLE_CHOICES;
 const choiceBox=document.querySelector('#choice-buttons');
 decisionOptions.forEach((option,i)=>{const b=document.createElement('button');b.type='button';b.textContent=option.label;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{choiceBox.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector('#choice-result').textContent=option.result;});choiceBox.appendChild(b);});
