@@ -24,6 +24,13 @@ function tests(){
  assert(card.innerHTML.includes(expected+' min committed'));hit('Finish & read');hit('Explore the readings');hit('References & credits');hit('Replay from')
  }
  hit('Skip intro');hit('Start dispatch');go('rules');hit('Ask everyone');hit('View pending');assert(card.innerHTML.includes('Open to everyone'));hit('Volunteer');hit('Undo response');assert.equal(log.length,0);
+ go('guide');hit('Return to where I was');assert.equal(page,'dispatch');assert(all);
+ hit('Split task');split=[1,0,2];go('guide');hit('Course notes');hit('Quick guide');hit('Return to where I was');assert.equal(page,'split');assert.deepEqual(split,[1,0,2]);
+ go('restart');hit('Keep my place');assert.equal(page,'split');hit('Save proposal');assert.equal(log[0].time,20);
+ go('about');hit('Return to activity');assert.equal(page,'done');
+ hit('Undo response');hit('Split task');assert.deepEqual(split,[1,0,2]);split=[0,0,0];hit('Save proposal');assert.equal(log[0].type,'Accepted');
+ go('history');assert(card.innerHTML.includes('45 min requested'));
+ go('restart');hit('Clear shift and restart');assert.equal(log.length,0);assert(!all);
  console.log('27 shifts passed, including reply practice, saved totals, replay, rule switch and undo.')
 }
 eval(code+';\n('+tests.toString()+')()');
