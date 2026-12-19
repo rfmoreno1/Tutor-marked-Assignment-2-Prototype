@@ -251,4 +251,45 @@ if(i>=2&&i<8||i<2){let nav=p.children.find(n=>n.name==='Navigation');for(let [j,
 for(let t of p.findAll(n=>n.type==='TEXT'&&/[₱→←]/.test(n.characters))){
 for(let m of t.characters.matchAll(/[₱→←]/g))t.setRangeFontName(m.index,m.index+1,{family:'Inter',style:'Semi Bold'})}
 }
+{
+const changed=new Set(),made=[];
+const backAction={type:'GO_BACK'};
+const gotoFrame=f=>({type:'NAVIGATE_TO',destinationId:f.id,transition:{type:'INSTANT'}});
+async function actionFor(node,action,trigger={type:'ON_CLICK'}){
+let old=(await node.getInteractionsAsync()).find(r=>r.trigger.type===trigger.type);
+if(old)await node.replaceActionAsync({interactionId:old.id,index:0,action});
+else await node.createInteractionAsync({trigger,actions:[action]});
+changed.add(node.id)}
+function renameButton(b,s){b.name=s;let t=b.children.find(v=>v.type==='TEXT');t.characters=s;t.name=s}
+function duplicate(src,name,x,y){let f=src.clone();page.appendChild(f);f.name=name;f.x=x;f.y=y;made.push(f.id);return f}
+let help=duplicate(frames[13],'Guide / Resume current screen',1395,-1100);
+let ret=help.children.at(-1);renameButton(ret,'Return to where I was');await actionFor(ret,backAction);
+for(let f of frames.slice(0,8)){let bar=f.children.find(n=>n.name==='Navigation');await actionFor(bar.children[0],gotoFrame(help))}
+let cmp=frames[17];
+cmp.children[3].characters='Tap any option to preview its impact. Your original response stays the same.';
+cmp.children[7].y=636;cmp.children[8].y=699;
+let rb=cmp.children[8].clone();cmp.appendChild(rb);rb.y=762;rb.fills=fill(cream);renameButton(rb,'Back to my receipt');await actionFor(rb,backAction);
+for(let j=0;j<3;j++){
+let f=duplicate(frames[8+j],'Preview only / '+['Accept','Split','Decline'][j],465*j,4750);
+let c=[...f.children];c[1].characters='WHAT IF    /    PREVIEW ONLY';c[2].characters=['If I accept','If I split the work','If I decline'][j];
+c[3].characters=['I would pack the lunch, make the trip and find Nico before noon.','I would pack the lunch. Someone else would need to volunteer for the trip.','I would keep the time free. My family would need another plan.'][j];
+c[4].children[0].characters='MY TIME IN THIS SCENARIO';c[4].children[3].remove();c[4].resize(346,136);
+c[5].y=440;c[6].y=493;c[5].characters=['What gets postponed?','Who finds a volunteer?','Who takes over?'][j];
+c[6].characters=['A trip that takes 20 minutes can cost Mia 45. What might she need to move or cancel to fit it in?','Sharing the trip saves 30 minutes. If Mia has to find someone, the time she spends arranging help still goes uncounted.','Declining keeps Mia’s time free. The work remains. Who else could take responsibility for it?'][j];
+c[7].remove();c[8].remove();c[9].y=743;renameButton(c[9],'Return to comparison');await actionFor(c[9],backAction);
+label(f,'Your original response is unchanged.',22,662,346,16,'Medium','CENTER');
+await actionFor(cmp.children[4+j],gotoFrame(f))
+}
+await actionFor(frames[18].children.at(-1),backAction);
+for(let f of frames.slice(19,21)){let c=[...f.children];c[6].y=680;renameButton(c[6],'Back to reply choices');await actionFor(c[6],backAction);c[7].remove()}
+for(let [j,n] of frames[16].children.slice(4,6).entries()){
+let t=n.children[2];t.fontSize=13;t.textDecoration='UNDERLINE';t.y=n.height-32;await actionFor(n,{type:'OPEN_URL',url:j?'https://doi.org/10.4324/9781315720111':'https://doi.org/10.7551/mitpress/11805.001.0001',openInNewTab:true})}
+frames[16].children[3].characters='Select a reading to open its source.';
+let timerTarget=frames[12];let auto=(await timerTarget.getInteractionsAsync()).find(t=>t.trigger.type==='AFTER_DELAY');await timerTarget.updateInteractionAsync({interactionId:auto.id,trigger:{type:'AFTER_DELAY',delay:1.65}});
+for(let f of frames.slice(11,13)){
+function unique(parent){let seen={};for(let n of parent.children){let key=n.name;seen[key]=(seen[key]||0)+1;if(seen[key]>1)n.name=key+' '+seen[key];if(n.type==='FRAME'||n.type==='GROUP')unique(n)}}
+unique(f)}
+for(let f of frames.slice(8,11)){let c=f.children;c[5].characters='“Ate, ikaw na lang.”';c[6].characters='What would you put aside? A timer counts the trip. It can’t measure how hard it is to say no.'}
+
+}
 return {checked,createdNodeIds:[set.id,showcase.id,header.id,...frames.map(f=>f.id)]};
