@@ -1,0 +1,21 @@
+# Hati · Ate on Call
+
+[Play the Figma prototype](https://www.figma.com/proto/gIyuhtdljaFo9AYsSWfoiF/Hati?node-id=1-11&page-id=0%3A1&starting-point-node-id=1%3A11&scaling=scale-down) · [Open the editable design](https://www.figma.com/design/gIyuhtdljaFo9AYsSWfoiF?node-id=1-11)
+
+Figma permissions apply. For the standalone three-request simulation, download [index.html](index.html) and open it in a browser. No build, account, location access or network connection is required to run it locally.
+
+## Try the lunch delivery
+
+1. Begin on **01 / Assigned to Ate**. Mama asks Mia for a favor the app has already assigned to her.
+2. Open **See time breakdown**. Packing takes 15 minutes, travel takes 20 and finding Nico takes 10.
+3. Choose **Split the work** and propose the plan. Mia offers 15 minutes. Nobody has agreed to take the other 30 yet.
+4. Replay with **Ask everyone**. Compare the assignment label with the way Mama still addresses Mia. Try accepting or declining and compare the time receipts.
+
+The Figma walkthrough has 11 editable screens and 30 navigation actions. [Design source](figma/build.js) recreates the flow on an empty Figma Design page in the Figma MCP use_figma runtime with the Interactivity API. It is not a .fig binary. The browser version adds a full shift log, custom task splits and two additional requests.
+
+## MMS 111 · Units 3 and 4
+
+Jarrett’s (2016) analysis of unpaid digital participation inspired the family chat and zero-pay dispatch. D’Ignazio and Klein’s (2020) principle of making labor visible informed the breakdown of preparation and waiting time. The estimates are fictional. No messages, tracking or payments occur. AI assisted with writing, design, illustration and code.
+
+- Jarrett, K. (2016). *Feminism, labour and digital media: The digital housewife*. Routledge.
+- D’Ignazio, C., & Klein, L. F. (2020). *Data feminism*. The MIT Press. https://doi.org/10.7551/mitpress/11805.001.0001
