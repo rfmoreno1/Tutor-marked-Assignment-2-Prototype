@@ -18,10 +18,11 @@ function tests(){
  if(k===1){expected+=jobs[j][7][0][1];hit('Split task');hit('Save proposal')}
  if(k===2)hit('Decline');
  let saved=JSON.stringify(log);
+ if(j===0){hit('Hear Mia');hit('Try Mama');hit('Ask Ate');assert(card.innerHTML.includes('Ate still coordinates'));hit('Try the other');assert(card.innerHTML.includes('Mama follows up'));hit('Read course');hit('Return to activity');hit('Back to my receipt');assert.equal(page,'done');assert.equal(saved,JSON.stringify(log))}
  hit('Compare your options');hit('Split');hit('Practice saying no');hit('Set a limit');hit('Try another reply');hit('Ask for help');hit('Back to receipt');
  assert.equal(JSON.stringify(log),saved);hit(j===2?'View shift summary':'Next request')
  }
- assert(card.innerHTML.includes(expected+' min committed'));hit('Finish & read');hit('Explore the readings');hit('References & credits');hit('Replay from')
+ assert(card.innerHTML.includes(expected+' min committed'));hit('Revisit the lunch');hit('Try Mama');hit('Ask the whole');hit('Return to My shift');assert.equal(page,'history');hit('Finish & read');hit('Explore the readings');hit('References & credits');hit('Replay from')
  }
  hit('Skip intro');hit('Start dispatch');go('rules');hit('Ask everyone');hit('View pending');assert(card.innerHTML.includes('Open to everyone'));hit('Volunteer');hit('Undo response');assert.equal(log.length,0);
  go('guide');hit('Return to where I was');assert.equal(page,'dispatch');assert(all);
