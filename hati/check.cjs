@@ -1,0 +1,39 @@
+// Run with node check.cjs in the hati folder. This exercises the logic, not browser layout.
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const html=fs.readFileSync(__dirname+'/index.html','utf8');
+const code=html.split('<script>')[1].split('</script>')[0];
+const el={focus(){},setAttribute(){},removeAttribute(){},querySelector(){return this}};
+const document={body:{classList:{toggle(){}}},querySelector:()=>el,querySelectorAll:s=>s==='nav button'?[]:[el,el,el]};
+const window={scrollTo(){}},matchMedia=()=>({matches:false}),ResizeObserver=class{observe(){}};
+function tests(){
+ function hit(s){
+ let btn=card.innerHTML.split('<button').slice(1).find(a=>a.split('</button>')[0].includes(s)&&a.includes('onclick'));
+ assert(btn,page+' missing '+s);eval(btn.split('onclick="')[1].split('"')[0])}
+ hit('Skip intro');hit('Start dispatch');
+ for(let i=0;i<27;i++){
+ reset();hit('Skip intro');hit('Start dispatch');let expected=0;
+ for(let j=0;j<3;j++){
+ let k=Math.floor(i/3**j)%3;
+ if(k===0){expected+=total();hit('Accept request')}
+ if(k===1){expected+=jobs[j][7][0][1];hit('Split task');hit('Save proposal')}
+ if(k===2)hit('Decline');
+ let saved=JSON.stringify(log);
+ hit('Compare your options');hit('Split');hit('Practice saying no');hit('Set a limit');hit('Try another reply');hit('Ask for help');hit('Back to receipt');
+ assert.equal(JSON.stringify(log),saved);hit(j===2?'View shift summary':'Next request')
+ }
+ assert(card.innerHTML.includes(expected+' min committed'));hit('Finish & read');hit('Explore the readings');hit('References & credits');hit('Replay from')
+ }
+ hit('Skip intro');hit('Start dispatch');go('rules');hit('Ask everyone');hit('View pending');assert(card.innerHTML.includes('Open to everyone'));hit('Volunteer');hit('Undo response');assert.equal(log.length,0);
+ console.log('27 shifts passed, including reply practice, saved totals, replay, rule switch and undo.')
+}
+eval(code+';\n('+tests.toString()+')()');
+function luminance(hex){
+ const [r,g,b]=hex.match(/../g).map(c=>parseInt(c,16)/255).map(c=>c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4);
+ return r*.2126+g*.7152+b*.0722;
+}
+const palette=['fff3ea','ffe000','71cedc','e2f56c','ff9394','ffffff'];
+for(const [ink,fills,min] of [['13110f',palette,4.5],['302922',['fff3ea','e2f56c'],4.5],['3e3630',['fff3ea','e2f56c'],4.5],['163864',['fff3ea'],4.5],['ffffff',['181511','942f30'],4.5],['30146d',[...palette,'ffbd05'],3],['215f59',['fffefa'],3]]){
+ for(const bg of fills){
+ const [a,b]=[luminance(ink),luminance(bg)].sort((a,b)=>b-a);
+ const ratio=(a+.05)/(b+.05);assert(ratio>=min);console.log(ink,bg,ratio.toFixed(2));
+ }}
