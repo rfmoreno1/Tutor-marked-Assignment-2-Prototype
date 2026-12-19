@@ -369,4 +369,35 @@ for(let [p,list] of [[buttons,[['Accept request or Volunteer','Take the entire e
 for(let [j,[s,d]] of list.entries())note(p,265+j*149,131,s,d,j===1?lime:cream);await btn(p,745,'Back to button guide',null)}
 frames.push(...added)
 }
+{
+const quick=['Meet Mia','Lunch request','Mia delivers','Mama asks'].map((s,i)=>{
+let f=edge(box(page,'Quick / '+s,i*465,8540,390,844,cream),cream,28,7);let a=header.createInstance();f.appendChild(a);a.x=0;a.y=0;
+let step=Math.min(i+1,3);label(f,['HOW TO PLAY','FAMILY CHAT','FINISHED','FINISHED'][i]+'    /    '+step+' OF 3',22,109,240,14,'SemiBold');
+for(let k=0;k<3;k++)box(f,'Progress',266+35*k,116,29,7,k<step?black:'CFBFB4',3);return f});
+function heading(f,s){label(f,s,22,158,346,29,'Bold')}
+function copy(f,y,s){label(f,s,22,y,346,19,'Regular')}
+function card(f,y,h,title,body,color){let n=edge(box(f,title,22,y,346,h,color),color,10,4);label(n,title,16,14,314,20,'SemiBold');label(n,body,16,51,314,18,'Regular')}
+async function tap(f,y,s,d,c=sun){let n=edge(box(f,s,22,y,346,56,c),c,9,3);label(n,s,0,14,346,18,'SemiBold','CENTER');await n.createInteractionAsync({trigger:{type:'ON_CLICK'},actions:[{type:'NAVIGATE_TO',destinationId:d.id,transition:{type:'INSTANT'}}]})}
+let [intro,ask,yes,no]=quick;
+heading(intro,'You’re Mia, the eldest.');
+copy(intro,226,'You’re about to study when a message from Mama pops up. Your brother forgot his lunch.'); 
+card(intro,365,174,'One request. One decision.','Read Mama’s message and pick one of two replies. You’ll see who takes on the work and how much time it costs.',sky);
+copy(intro,592,'There’s no score. Your reply stays in this fictional family chat.');
+await tap(intro,729,'Read Mama’s message →',ask);
+heading(ask,'Bring Nico his lunch');
+card(ask,225,148,'Mama  ·  Before noon','“Ate, naiwan ni Nico ang baon niya. Can you bring it to school?”',lime);
+copy(ask,416,'Hati already assigned this to you. It takes 45 minutes to pack, travel and find Nico.');
+label(ask,'How do you reply?',22,570,346,21,'SemiBold');
+await tap(ask,632,'I’ll bring it.',yes);await tap(ask,712,'I can’t. Please ask everyone.',no,sky);
+for(let f of [yes,no]){
+let y=f===yes;
+heading(f,y?'You take the trip.':'Mama asks the family.');
+card(f,226,157,y?'45 minutes of your time':'0 minutes of delivery time',y?'You pack for 15 minutes, travel for 20 and spend 10 finding Nico. Studying waits.':'You keep studying. Mama checks who can go and follows up. The delivery is still open.',y?sun:sky);
+copy(f,429,y?'You wanted to help Nico. But why did the app pick you before it checked who was free?':'Saying no moved the planning to Mama. Who else could take a turn organizing care?');
+label(f,'Helping can be a choice. Being the eldest daughter shouldn’t make it automatic.',22,574,346,18,'SemiBold');
+await tap(f,670,'Why this matters · Course notes',frames[14]);await tap(f,748,'Optional · Explore the full app',frames[13],cream)}
+let timer=(await frames[12].getInteractionsAsync()).find(i=>i.trigger.type==='AFTER_DELAY');await frames[12].replaceActionAsync({interactionId:timer.id,index:0,action:{type:'NAVIGATE_TO',destinationId:intro.id,transition:{type:'DISSOLVE',duration:0.22,easing:{type:'EASE_OUT'}}}});
+frames.push(...quick)
+}
+for(let p of frames.slice(11,13))for(let n of p.findAll(v=>v.type==='FRAME'&&v.name.startsWith('Skip intro')))for(let i of await n.getInteractionsAsync())if(i.trigger.type==='ON_CLICK')await n.replaceActionAsync({interactionId:i.id,index:0,action:{type:'NAVIGATE_TO',destinationId:frames[36].id,transition:{type:'INSTANT'}}});
 return {checked,createdNodeIds:[set.id,showcase.id,header.id,...frames.map(f=>f.id)]};
