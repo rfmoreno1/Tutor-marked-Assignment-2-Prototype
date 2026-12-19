@@ -13,9 +13,10 @@ Figma permissions apply. For the standalone three-request simulation, download [
 3. Choose **Split the work** and propose the plan. Mia offers 15 minutes. Nobody has agreed to take the other 30 yet.
 4. Replay with **Ask everyone**. Compare the assignment label with the way Mama still addresses Mia. Try accepting or declining and compare the time receipts.
 
-5. Choose **Finish & read course notes** from any receipt. Explore the design, the two readings, and the references before replaying.
+5. On a receipt, select **Compare your options**. Check how much of the work still needs a volunteer. Choose **Practice saying no** and compare setting a boundary with explaining a conflict. Neither reply contacts anyone.
+6. Choose **Finish & read course notes** from any receipt. Explore the design, the two readings, and the references before replaying.
 
-The Figma walkthrough has 17 editable screens, 62 tap targets and two timed transitions. [Design source](figma/build.js) recreates the flow on an empty Figma Design page in the Figma MCP use_figma runtime with the Interactivity API. It is not a .fig binary. The browser version adds a full shift log, custom task splits and two additional requests. Open **My shift** after all three responses for the closing notes. The browser version skips the intro automatically when reduced motion is enabled.
+The Figma walkthrough has 21 editable screens, 79 tap targets, six hover transitions and two timed transitions. [Design source](figma/build.js) recreates the flow on an empty Figma Design page in the Figma MCP use_figma runtime with the Interactivity API. It is not a .fig binary. The browser version adds a full shift log, custom task splits and two additional requests. Open **My shift** after all three responses for the closing notes. The browser version skips the intro automatically when reduced motion is enabled.
 
 ## MMS 111 · Units 3 and 4
 
@@ -23,3 +24,20 @@ Jarrett’s (2016) analysis of unpaid digital participation inspired the family 
 
 - Jarrett, K. (2016). *Feminism, labour and digital media: The digital housewife*. Routledge.
 - D’Ignazio, C., & Klein, L. F. (2020). *Data feminism*. The MIT Press. https://doi.org/10.7551/mitpress/11805.001.0001
+
+## Accessibility and testing
+
+The browser app uses native buttons, labeled selects, a skip link, a visible keyboard focus ring and current-page indicators. The Home, Guide, Rules and My shift buttons have rectangular hover states. The current item also has bold underlined text. On the guide, open **Reading preferences** for larger text or to skip the animated opening on replay. The operating system's reduced motion preference also skips the opening. These settings last for this session only.
+
+Run `node check.cjs` from this folder. It uses simulated DOM controls for 27 three-request decision paths, both private replies, shift totals, changing the dispatch rule, replay and undo. It checks specified color pairs with the relative luminance formula in [WCAG 2.2](https://www.w3.org/TR/WCAG22/). The test thresholds are 4.5:1 for normal text and 3:1 for controls and focus indicators.
+
+| Text or indicator | Background | Ratio |
+| --- | --- | ---: |
+| Ink #13110F | Cream #FFF3EA | 17.28:1 |
+| Ink #13110F | Active yellow #FFE000 | 14.28:1 |
+| Ink #13110F | Hover blue #71CEDC | 10.37:1 |
+| Ink #13110F | Coral #FF9394 | 8.84:1 |
+| White route label | Red #942F30 | 7.75:1 |
+| Focus ring #30146D | Cream #FFF3EA | 13.31:1 |
+
+These are palette and logic checks. Full conformance has not been assessed. Remaining manual checks include mobile reflow at 320 CSS pixels, 200% zoom, keyboard focus visibility with the bottom bar, screen reader announcements, and playback in a signed-out browser. Figma demonstrates visual states. Use the HTML version for keyboard and reading preferences.
