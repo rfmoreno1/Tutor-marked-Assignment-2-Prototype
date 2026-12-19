@@ -150,4 +150,48 @@ let showcase=box(page,'Hati  /  Three-screen showcase',-1590,-1100,1420,1060,'FF
 let lines='';for(let y=5;y<1060;y+=25)lines+='M0 '+y+'h1420';
 let dots=figma.createNodeFromSvg('<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="1060"><path stroke="#453821" stroke-width="3" stroke-dasharray="3 22" d="'+lines+'"/></svg>');showcase.appendChild(dots);dots.x=0;dots.y=0;dots.name='Dot grid';
 for(let [i,j] of [0,12,2].entries()){let copy=frames[j].clone();showcase.appendChild(copy);copy.x=68+447*i;copy.y=i===1?55:148;for(let n of [copy,...copy.findAll(v=>v.type==='FRAME')]){for(let entry of await n.getInteractionsAsync())await n.removeInteractionAsync({interactionId:entry.id})}}
-return {checked,createdNodeIds:[showcase.id,header.id,...frames.map(f=>f.id)]};
+const sourceBar=frames[0].children.find(n=>n.name==='Navigation');
+let variants=[];
+for(let [j,title] of ['Guide','Home','Rules'].entries()){
+for(let state of ['Rest','Hover','Current','CurrentHover']){
+let v=figma.createComponent();v.name='Tab='+title+', State='+state;v.resize(112,46);v.x=120*j;v.y=55*(variants.length%4);variants.push(v);
+let hover=state.includes('Hover'),active=state.startsWith('Current');
+v.fills=fill(hover?sky:active?sun:cream);v.cornerRadius=5;
+if(active||hover){v.strokes=fill(black);v.strokeWeight=2;v.strokeAlign='INSIDE'}
+let ic=sourceBar.children[j].children.find(n=>n.name==='Icon').clone();v.appendChild(ic);ic.x=47;ic.y=4;
+label(v,title,0,23,112,15,active?'Bold':'Medium','CENTER');
+if(active)box(v,'Current tab',39,42,34,2,black)
+}}
+let set=figma.combineAsVariants(variants,page);set.name='Bottom navigation / State';set.x=-670;set.y=120;set.resize(360,222);set.fills=fill(cream);
+for(let j=0;j<12;j+=2){let n=variants[j];if(!(await n.getInteractionsAsync()).length)await n.createInteractionAsync({trigger:{type:'ON_HOVER'},actions:[{type:'CHANGE_TO',destinationId:variants[j+1].id,transition:{type:'INSTANT'}}]})}
+const presentation=page.children.find(n=>n.name.includes('Three-screen'));
+for(let p of [...frames.slice(0,8),...presentation.children.filter(n=>n.type==='FRAME'&&n.width===390)]){
+let bar=p.children.find(n=>n.name==='Navigation');if(!bar)continue;
+bar.cornerRadius=10;bar.y=770;bar.resize(360,60);
+for(let [j,n] of bar.children.entries()){
+let selected=n.children.some(v=>v.name==='Marker');for(let v of [...n.children])v.remove();
+n.resize(112,46);n.x=8+j*116;n.y=7;n.cornerRadius=5;n.name=['Guide','Home','Rules'][j];
+let instance=variants[j*4+(selected?2:0)].createInstance();n.appendChild(instance);instance.x=0;instance.y=0;
+}}
+let interactive=[];
+function act(p,title,y,index,color=sun,x=22,w=346){let b=edge(box(p,title,x,y,w,51,color),color,7,3);label(b,title,1,13,w-2,17,'SemiBold','CENTER');interactive.push([b,index]);return b}
+function extra(title,k,h,d){
+let p=edge(box(page,title,(frames.length-17)*465,3780,390,844,cream),cream,28,7);frames.push(p);let a=header.createInstance();p.appendChild(a);a.x=0;a.y=0;
+label(p,k,22,105,346,15,'SemiBold');label(p,h,22,143,346,30,'SemiBold');label(p,d,22,203,343,18,'Regular');return p}
+for(let p of frames.slice(8,11)){let b=p.children.find(n=>n.name==='Time receipt');b.resize(346,210);b.children[0].y=12;b.children[1].y=32;b.children[2].y=96;act(b,'Compare your options  →',139,17,cream,14,318)}
+let compare=extra('12 / Compare choices','LUNCH DELIVERY    /    45 MINUTES','Who takes the time?','Compare the same errand three ways. Tap a row to preview its receipt.');
+for(let [j,[title,amount,msg,color]] of [['Accept',45,'You handle all three steps.',sun],['Split',15,'Someone still needs to volunteer for 30 min.',sky],['Decline',0,'Your family needs another plan.',red]].entries()){
+let b=edge(box(compare,title,22,290+116*j,346,102,cream),cream,8,3);interactive.push([b,8+j]);label(b,title,13,7,150,18,'SemiBold');label(b,amount+' min for you  →',140,7,192,17,'SemiBold','RIGHT');let bar=edge(box(b,'Minutes',14,39,316,14,cream),cream,3,0);if(amount)box(bar,'Mia’s time',2,2,312*amount/45,10,color);label(b,msg,13,60,322,15,'Regular')}
+act(compare,'Practice saying no  →',658,18);act(compare,'Finish & read course notes',726,14,sky);
+let speak=extra('13 / Practice a reply','FAMILY CHAT    /    PRACTICE','What would you say?','You have class at noon. You can decline without explaining or ask the family to make another plan.');
+let msg=['Ma, I can’t take this one today.','Ma, may klase ako. Can someone else bring Nico’s lunch?'];
+for(let j=0;j<2;j++){let b=edge(box(speak,'Reply '+(j+1),22,320+j*151,346,130,j?sky:sun),j?sky:sun,8,4);label(b,j?'Ask for help  →':'Set a limit  →',15,13,310,17,'SemiBold');label(b,'“'+msg[j]+'”',15,49,310,18,'Regular');interactive.push([b,19+j])}
+label(speak,'Private practice. No message will be sent.',22,639,346,16);act(speak,'Back to comparison',748,17,cream);
+for(let j=0;j<2;j++){let p=extra('Reply / '+(j?'Ask for help':'Set a limit'),'REPLY PREVIEW    /    UNSENT','Your time matters','“'+msg[j]+'”');let b=edge(box(p,'Reflection',22,328,346,194,lime),lime,8,4);label(b,j?'Who finds a volunteer?':'Is a reason required?',16,16,316,21,'SemiBold');label(b,j?'You named a conflict and opened the request to others. If you still have to find a replacement, coordinating the errand remains your job.':'You kept your reply short. Your family may still want an explanation. What would it feel like if “I can’t” were enough?',16,60,310,17,'Regular');
+label(p,'This preview stays in the prototype.',22,555,340,16);act(p,'Try another reply',617,18,sky);act(p,'See declined receipt',681,10,cream);act(p,'Finish & read course notes',745,14)}
+for(let [b,i] of interactive){if(!(await b.getInteractionsAsync()).length)await b.createInteractionAsync({trigger:{type:'ON_CLICK'},actions:[{type:'NAVIGATE_TO',destinationId:frames[i].id,transition:{type:'INSTANT'}}]})}
+for(let p of frames.slice(8,11)){let b=p.children.find(n=>n.name==='Time receipt');b.y=280;for(let n of p.children)if(n.y===508)n.y=514}
+let guideCopy=frames[13].children.find(n=>n.name.startsWith('After your receipt'));guideCopy.characters='On your receipt, compare choices, practice a reply or finish with the course readings.';
+let homeHint=frames[13].findOne(n=>n.type==='TEXT'&&n.name==='Check the route');homeHint.characters='Home · Check the route';
+for(let n of set.children){for(let c of n.children){if(c.type==='TEXT')c.y=20;if(c.name==='Current tab')c.y=40}}
+return {checked,createdNodeIds:[set.id,showcase.id,header.id,...frames.map(f=>f.id)]};
