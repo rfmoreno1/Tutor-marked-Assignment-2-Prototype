@@ -41,6 +41,43 @@ txt(p,share?'15 min for you · 30 min to share':'45 minutes · ₱0 task pay',22
 for(let j=0;j<3;j++){let s=['Accepted','Split proposed','Declined'][j],p=screen((frames.length+1)+'  /  '+s);heading(p,'MY SHIFT    /    LUNCH DELIVERY',s,['You’ll pack the lunch, travel to school and find Nico before noon.','You offered to pack lunch. A volunteer still needs to cover the trip.','You kept this time free. Your family can ask someone else.'][j]);let b=box(p,'Time receipt',22,291,346,188,pine,21);txt(b,'YOUR TIME COMMITTED',21,22,305,13,mint,2);txt(b,[45,15,0][j]+' min',20,51,308,49,white,2);txt(b,'₱0 task pay    /    1.8 km route',21,136,310,16,white,1);
 txt(p,'“Ate, ikaw na lang.”',23,524,345,26,ink,2);txt(p,'What did you have to put aside? A timer can count the trip. It can’t measure the guilt of saying no.',23,573,340,17,gray);
 button(p,'Try again with “Ask everyone”',22,692,346,1);button(p,'Restart with “Ate first”',22,755,346,0,white,pine)}
+const notes=[["01   /   DESIGN NOTES","Who’s on call?","For Filipino siblings and parents who plan errands in a family group chat.",["A favor or a duty?","Mia wants her brother to have lunch. Why does being his older sister mean she has to be free to deliver it?"],["A familiar screen","The route and ₱0 receipt borrow the look of a delivery app. They give an ordinary favor a visible cost in time."],["Try changing the rule","“Ask everyone” opens the job to volunteers. Mama’s message still begins with “Ate.” Who does the family expect to answer?"]],["02   /   COURSE CONNECTIONS","What the app counts","Two readings shaped the choices on your screen.",["Unit 3  ·  The digital housewife","Jarrett (2016) shows how enjoyable online participation can create unpaid value for platforms. Hati borrows that tension. Mia can love helping Nico and still feel obliged to say yes."],["Unit 4  ·  Data feminism","D’Ignazio and Klein (2020) ask whose work becomes visible in data. The 45 minutes include packing and finding Nico. The app gives no generosity score. Minutes cannot measure guilt."],["A question for the family","What would you ask Mia before assuming she has time?"]],["03   /   REFERENCES","Readings & credits","MMS 111    /    Gender and Multimedia",["Unit 4","D’Ignazio, C., & Klein, L. F. (2020). Data feminism. The MIT Press.","10.7551/mitpress/11805.001.0001"],["Unit 3","Jarrett, K. (2016). Feminism, labour and digital media: The digital housewife. Routledge.","10.4324/9781315720111"],["Production & privacy","AI assisted with writing, visuals, design and code. The family, messages, routes and times are fictional. No real requests, payments or location tracking occur."]]];
+function addScreen(name,x,y,color=paper){let p=box(page,name,x,y,390,844,color);frames.push(p);return p}
+for(let i=0;i<2;i++){
+let p=addScreen(i?'Launch / Wordmark':'Launch / Bolt',465*i,-1100,pine);
+let size=i?94:52;let b=box(p,'Mark',195-size/2,i?280:396,size,size,orange,size*.32);
+let v=header.children.find(n=>n.x===28).clone();b.appendChild(v);v.rescale(size/38);v.x=size*.19;v.y=size*.14;
+let a=txt(p,'Hati',0,i?391:450,390,57,white,2,'CENTER');a.opacity=i?1:0;
+let d=txt(p,'ATE ON CALL',0,475,390,15,mint,2,'CENTER');d.letterSpacing={unit:'PIXELS',value:3};d.opacity=i?1:0;
+button(p,'Skip intro  →',111,745,168,13,pine,white)
+}
+let guide=addScreen('Start / How to play',930,-1100);guide.appendChild(header.createInstance());
+txt(guide,'QUICK GUIDE    /    1 MIN',22,111,346,13,rust,2);
+txt(guide,'You’re Mia, the eldest.',22,149,350,29,ink,2);
+txt(guide,'Mama needs a favor. Your family has already assigned it to you. What will you do?',22,205,346,17,gray);
+for(let [i,[s,d]] of [['Check the route','Tap “See time breakdown” to find the work behind a short trip.'],['Choose your response','Accept all 45 minutes, split the work or decline without a penalty.'],['Try another rule','Tap Rules → Ask everyone. See who Mama addresses this time.']].entries()){
+let b=box(guide,s,22,306+115*i,346,103,white,17);box(b,'Step',14,16,32,32,mint,16);txt(b,String(i+1),14,22,32,16,pine,2,'CENTER');txt(b,s,58,15,275,17,ink,2);txt(b,d,58,44,275,15,gray)}
+txt(guide,'After your receipt, open the course notes to explore the readings behind Hati.',22,669,346,15,gray);
+button(guide,'Start dispatch  →',22,754,346,0);
+for(let p of frames.slice(8,11)){
+for(let n of p.children)if(n.y>=692)n.y+=9;
+button(p,'Finish & read course notes  →',22,639,346,14,ink,white)
+}
+for(let [i,[k,s,d,...items]] of notes.entries()){
+let p=addScreen(s,465*i,2820);p.appendChild(header.createInstance());
+txt(p,k,22,106,346,13,rust,2);txt(p,s,22,139,350,29,ink,2);txt(p,d,22,188,346,16,gray);
+let y=255;
+for(let [j,[title,body,doi]] of items.entries()){
+let b=box(p,title,22,y,346,180,j===2?mint:white,17);
+txt(b,title,16,13,316,16,pine,2);let t=txt(b,body,16,41,315,15,ink);let h=41+t.height+16;
+if(doi){let a=body.indexOf('). ')+3;let z=body.lastIndexOf('. ');await figma.loadFontAsync({family:'Inter',style:'Italic'});t.setRangeFontName(a,z,{family:'Inter',style:'Italic'});h=41+t.height+16;txt(b,'https://doi.org/'+doi,16,h-6,318,12,pine,1);h+=19}
+b.resize(346,h);y+=h+11}
+button(p,['Explore the readings  →','References & credits  →','Replay from the start'][i],22,728,346,i===2?11:15+i);
+button(p,i?'← Back':'← Quick guide',22,785,346,13+i,paper,pine,44)
+}
+for(let [i,p] of frames.slice(14).entries()){let y=245;for(let [j,b] of p.children.slice(4,7).entries()){let h=[[139,150,158],[170,170,108],[143,143,161]][i][j];b.y=y;b.resize(346,h);if(b.children.length===3)b.children[2].y=h-28;y+=h+10}}
+for(let p of frames.slice(8,11))for(let n of p.children)if(n.y===524||n.y===573)n.y-=16;
+for(let i=11;i<=12;i++){let p=frames[i];let before=await p.getInteractionsAsync();if(!before.length)await p.createInteractionAsync({trigger:{type:'AFTER_DELAY',delay:i===11?0.2:0.85},actions:[{type:'NAVIGATE_TO',destinationId:frames[i+1].id,transition:{type:i===11?'SMART_ANIMATE':'DISSOLVE',duration:i===11?0.46:0.22,easing:{type:'EASE_OUT'}}}]})}
 let checked=0;
 for(let [b,i] of links){
 const dest=frames[i].id;
