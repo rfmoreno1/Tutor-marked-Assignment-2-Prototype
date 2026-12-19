@@ -194,4 +194,61 @@ for(let p of frames.slice(8,11)){let b=p.children.find(n=>n.name==='Time receipt
 let guideCopy=frames[13].children.find(n=>n.name.startsWith('After your receipt'));guideCopy.characters='On your receipt, compare choices, practice a reply or finish with the course readings.';
 let homeHint=frames[13].findOne(n=>n.type==='TEXT'&&n.name==='Check the route');homeHint.characters='Home · Check the route';
 for(let n of set.children){for(let c of n.children){if(c.type==='TEXT')c.y=20;if(c.name==='Current tab')c.y=40}}
+const coverBoard=page.children.find(n=>n.name.includes('Three-screen'));
+let allScreens=[...frames,...coverBoard.children.filter(n=>n.type==='FRAME'&&n.width===390)];
+function position(n,x,y,w,h){n.x=x;n.y=y;if(w)n.resize(w,h||n.height)}
+function type(n,size,weight='Regular',line=Math.round(size*1.25)){n.fontName={family:'Jost',style:weight};n.fontSize=size;n.lineHeight={unit:'PIXELS',value:line}}
+function center(b){if(b.children.length===1&&b.children[0].type==='TEXT'){let t=b.children[0];type(t,16,'SemiBold',20);position(t,0,Math.round((b.height-20)/2),b.width);t.textAlignHorizontal='CENTER'}}
+for(let [index,p] of allScreens.entries()){
+let i=index<21?index:[0,12,2][index-21],c=[...p.children];
+if(i===11||i===12){
+for(let v of c.slice(4,6))v.remove();
+art(p,"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"390\" height=\"172\" viewBox=\"0 0 390 172\"><g stroke=\"#13110f\" stroke-width=\"2.4\" stroke-linejoin=\"round\"><path fill=\"#71cedc\" d=\"M-18 0H84V44Q84 107 20 107H-18Z\"/><path fill=\"#ff9394\" d=\"M294 -15H408V67H294Z\"/><circle cx=\"84\" cy=\"62\" r=\"34\" fill=\"#ffe000\"/><path fill=\"#fff3ea\" d=\"M286 23L336 108H236Z\"/><path d=\"M84 30V94M52 62H116M61 39L107 85M61 85L107 39M252 81H320M268 54H304\" fill=\"none\"/><path fill=\"#e2f56c\" d=\"M168 7L195 34L222 7L195 -20Z\"/><path d=\"M143 91Q144 108 161 109Q144 110 143 127Q142 110 125 109Q142 108 143 91Z\" fill=\"#13110f\"/><path d=\"M354 113V139M341 126H367\" stroke-width=\"4\"/></g><path d=\"M15 128h64M15 141h64M15 154h64M317 12h57M317 25h57M317 38h57\" fill=\"none\" stroke=\"#13110f\" stroke-width=\"3\" stroke-dasharray=\"3 10\"/></svg>",0,0,1,'Confetti / top');art(p,"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"390\" height=\"172\" viewBox=\"0 0 390 172\"><g transform=\"rotate(180 195 86)\"><g stroke=\"#13110f\" stroke-width=\"2.4\" stroke-linejoin=\"round\"><path fill=\"#e2f56c\" d=\"M-18 0H84V44Q84 107 20 107H-18Z\"/><path fill=\"#71cedc\" d=\"M294 -15H408V67H294Z\"/><circle cx=\"84\" cy=\"62\" r=\"34\" fill=\"#ff9394\"/><path fill=\"#fff3ea\" d=\"M286 23L336 108H236Z\"/><path d=\"M84 30V94M52 62H116M61 39L107 85M61 85L107 39M252 81H320M268 54H304\" fill=\"none\"/><path fill=\"#e2f56c\" d=\"M168 7L195 34L222 7L195 -20Z\"/><path d=\"M143 91Q144 108 161 109Q144 110 143 127Q142 110 125 109Q142 108 143 91Z\" fill=\"#13110f\"/><path d=\"M354 113V139M341 126H367\" stroke-width=\"4\"/></g><path d=\"M15 128h64M15 141h64M15 154h64M317 12h57M317 25h57M317 38h57\" fill=\"none\" stroke=\"#13110f\" stroke-width=\"3\" stroke-dasharray=\"3 10\"/></g></svg>",0,672,1,'Confetti / bottom');
+let [mark,title,sub,skip,,,face,tag]=c;
+face.rescale(124/face.width);position(face,133,186);
+mark.rescale(44/mark.width);position(mark,i===12?226:173,i===12?264:226);mark.cornerRadius=12;
+p.appendChild(mark);
+position(title,0,320,390);type(title,78,'Bold',88);title.letterSpacing={unit:'PIXELS',value:-3};
+let tape=box(p,'Title strip',111,421,168,36,sun,8);p.insertChild(0,tape);tape.opacity=i===12?1:0;
+position(sub,0,429,390);type(sub,16,'SemiBold',20);sub.letterSpacing={unit:'PIXELS',value:2};
+position(tag,20,488,350);type(tag,20,'Medium',26);
+position(skip,103,566,184,52);center(skip);
+continue}
+if(i<2){
+let q=c[2],v=[...q.children];position(c[1],16,88,358,180);position(q,16,254,358,500);position(c[3],16,770,358,58);
+for(let j=0;j<3;j++){let x=17+111*j;position(v[j],x,260,102,36);position(v[9+j*2],x,265,102);position(v[10+j*2],x,303,102);type(v[10+j*2],14,'Medium',17)}
+position(v[3],158,10,42,4);position(v[4],17,31,150,28);position(v[5],244,23,97,44);center(v[5]);
+position(v[6],17,77,324);type(v[6],28,'SemiBold',35);
+position(v[7],17,116,324);type(v[7],15,'Regular',19);
+position(v[8],17,150,324,94);let msg=v[8].children;position(msg[0],14,12,296);type(msg[0],13,'SemiBold',16);position(msg[1],14,35,296);type(msg[1],16,'Regular',21);
+position(v[15],17,334,324,44);position(v[16],17,390,324,46);position(v[17],17,448,156,44);position(v[18],185,448,156,44);
+for(let n of v.slice(15))center(n);continue}
+position(c[1],22,109,346);type(c[1],14,'SemiBold',18);c[1].letterSpacing={unit:'PIXELS',value:1};
+position(c[2],22,139,346);type(c[2],30,'SemiBold',38);
+position(c[3],22,188,346);type(c[3],17,'Regular',22);
+for(let n of c.slice(4))if(n.type==='FRAME'&&n.height<=53)center(n);
+if(i<8){position(c.at(-1),16,770,358,58);
+if(i<4){position(c[4],22,270,346,139);position(c[5],22,429,346,139);position(c[6],22,601,346);position(c[7],22,690,346,52)}
+else {for(let j=0;j<3;j++)position(c[4+j],22,266+j*100,346,84);position(c[7],22,574,346);position(c[8],22,624,346,52);position(c[9],22,691,346,52)}
+}
+if(i>=8&&i<=10){position(c[4],22,262,346,210);position(c[5],22,500,346);position(c[6],22,544,346);position(c[9],22,628,346,52);position(c[7],22,696,346,52);position(c[8],22,764,346,52)}
+if(i===13){for(let j=0;j<3;j++){let item=c[4+j];position(item,22,276+j*120,346,104);position(item.children[2],58,14,270);position(item.children[3],58,43,270)}
+position(c[7],22,649,346);type(c[7],16,'Regular',21);position(c[8],22,756,346,56);center(c[8])}
+if(i>=14&&i<=16){let y=254;for(let [j,b] of c.slice(4,7).entries()){let height=[[133,143,146],[163,163,103],[135,135,150]][i-14][j];position(b,22,y,346,height);if(b.children.length===3)b.children[2].y=height-26;y+=height+15}position(c[7],22,720,346,48);position(c[8],22,782,346,44);center(c[7]);center(c[8])}
+if(i===17){for(let j=0;j<3;j++)c[4+j].y=268+j*122;c[7].y=685;c[8].y=753}
+if(i===18){c[4].y=295;c[5].y=449;c[6].y=620;c[7].y=753}
+if(i>=19){c[4].y=285;c[5].y=514;c[6].y=617;c[7].y=685;c[8].y=753}
+}
+header.resize(390,84);let hc=header.children;position(hc[0],16,12);position(hc[1],90,8);position(hc[2],89,35);position(hc[3],96,33);position(hc[4],90,56);position(hc[5],293,27);
+box(header,'Header divider',16,82,358,1,'BCAFA4');
+for(let st of ['Regular','Semi Bold','Bold'])await figma.loadFontAsync({family:'Inter',style:st});
+for(let [index,p] of allScreens.entries()){
+let i=index<21?index:[0,12,2][index-21];
+if(i===11){let b=p.children.find(n=>n.name==='Mark');b.rescale(84/b.width);b.x=153;b.y=355}
+if(i<2){let q=p.children[2];for(let [j,v] of q.children.entries()){if(j===3)continue;v.y-=j>=15?7:4}
+q.children[5].y=19;q.children[4].y=27}
+if(i>=2&&i<8||i<2){let nav=p.children.find(n=>n.name==='Navigation');for(let [j,b] of nav.children.entries()){b.x=7+116*j;b.y=6}}
+for(let t of p.findAll(n=>n.type==='TEXT'&&/[₱→←]/.test(n.characters))){
+for(let m of t.characters.matchAll(/[₱→←]/g))t.setRangeFontName(m.index,m.index+1,{family:'Inter',style:'Semi Bold'})}
+}
 return {checked,createdNodeIds:[set.id,showcase.id,header.id,...frames.map(f=>f.id)]};
