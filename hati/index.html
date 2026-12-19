@@ -139,6 +139,12 @@ body.familyScene header .profile{display:none}
 body.familyScene header:before{content:"Santos family  /  Alternate scene";font-weight:700}
 body.familyScene .reply span{display:block;font-weight:400;margin-top:7px}
 body.familyScene .reply{padding:16px;text-align:left}
+.trial button:nth-child(1){background:#ffe000;color:#13110f}
+.trial button:nth-child(2){background:#71cedc;color:#13110f}
+.trial button:nth-child(3){background:#ff9394;color:#13110f}
+.trial button[aria-pressed=true]{outline:3px solid #13110f;outline-offset:-6px;text-decoration:underline}
+.trial button:focus-visible{outline:3px solid #30146d;outline-offset:3px}
+#outcome{background:#e2f56c;color:#13110f}
 </style></head>
 <body><a class="skiplink" href="#content">Skip to current screen</a><header><div class="profile"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><g stroke="#13110f" stroke-width="1.8" fill="#fff3ea" stroke-linejoin="round" stroke-linecap="round"><circle cx="40" cy="40" r="38"/><path fill="#13110f" d="M21 39Q20 21 40 20T59 39Q57 48 62 52Q70 62 56 62Q54 70 40 66Q29 71 23 62Q8 60 18 50Z"/><path d="M22 72Q25 59 40 59T58 72Q40 83 22 72Z"/><path d="M31 61Q40 73 49 61M35 56V61Q40 66 45 61V56M25 42Q18 39 21 46L26 48M55 42Q62 39 59 46L54 48"/><path d="M24 35L25 46Q26 58 40 59Q55 58 55 44V34Z"/><path fill="#13110f" d="M23 42L24 31H55V42L47 36L48 40L39 36L40 40L32 36Z"/><path d="M22 32Q22 16 40 16Q58 16 58 32Z"/><path d="M20 35Q17 26 25 26Q39 22 55 26Q62 26 60 35Q40 31 20 35Z"/><path stroke-width="1.3" d="M24 29V33M28 28V32M32 27V32M36 27V31M40 27V31M44 27V31M48 27V32M52 28V32M56 29V33M29 43L34 42M46 42L51 43M37 53Q40 55 43 53M32 69V74M48 69V74M36 16L33 12M39 16L39 9M42 16L45 11M44 16L50 14"/><path stroke-width="3" d="M32 46V48M48 46V48"/><path stroke="#fff3ea" stroke-width="1" d="M19 53Q16 59 23 59M23 51Q21 56 25 57M58 52Q62 56 56 58M28 60L26 58"/></g></svg><div><b>Mia Santos</b><span>@Ate</span><small>Family dispatch</small></div></div><div class="brand">✦ Hati</div><nav aria-label="Main navigation"><button id="guide" onclick="go('guide')"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M1 3H8L10 5L12 3H19V17H12L10 19L8 17H1ZM9 6V16H11V6Z"/></svg>Guide</button><button id="dispatch" onclick="next()"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M0 10L10 1L20 10H17V18H12V12H8V18H3V10Z"/></svg>Home</button><button id="rules" onclick="go('rules')"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M1 4H19V6H1ZM1 14H19V16H1ZM4 2H9V8H4ZM11 12H16V18H11Z"/></svg>Rules</button><button id="history" onclick="go('history')"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2 9H6V18H2ZM8 3H12V18H8ZM14 6H18V18H14Z"/></svg>My shift</button></nav></header>
 <main><article id="content" aria-label="Current screen" class="card" tabindex="-1"></article><aside class="map"><canvas role="img" aria-label="Illustrated route between the two stops listed in the request"></canvas><div class="maplabel">Sampaguita Village · Demo map</div><div class="rule"><div><small>Dispatch rule</small><b id="mode"></b></div><button onclick="go('rules')">Change rule</button></div></aside></main>
@@ -164,8 +170,21 @@ marker(pts[0],jobs[i][3],'#181511');marker(pts.at(-1),jobs[i][4],'#942f30');
 }
 new ResizeObserver(map).observe(cv);
 let guideFrom='',notesFrom='guide',restartFrom='guide',draftIndex=-1;
+let tourStep=1;
+function tour(n){
+ tourStep=n;render();window.scrollTo(0,0);card.querySelector('h1').focus({preventScroll:true})
+}
+function previewChoice(k){
+ document.querySelectorAll('.trial button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===k)));
+ document.querySelector('#outcome').textContent=[
+ '45 min for Mia. You take all three steps yourself.',
+ '15 min for Mia in this example. You pack lunch. Someone still needs to volunteer for the other 30 minutes. In the shift, you choose who to ask.',
+ '0 min for Mia. You decline without a penalty. Your family still needs to arrange lunch.'
+ ][k]
+}
 function go(p){
- if(p==='guide'&&page!=='about')guideFrom=page==='intro'?'':page;
+ if(p==='guide'&&page!=='about'&&page!=='guide')tourStep=1;
+ if(p==='guide'&&page!=='about'&&page!=='guide')guideFrom=page==='intro'?'':page;
  if(p==='about'&&page!=='readings')notesFrom=page;
  if(p==='restart')restartFrom=page;
  page=p;render();window.scrollTo(0,0);(card.querySelector('h1')||card).focus({preventScroll:true})}
@@ -204,13 +223,44 @@ if(page==='intro'){
 html=`<div class="art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="390" height="172" viewBox="0 0 390 172"><g stroke="#13110f" stroke-width="2.4" stroke-linejoin="round"><path fill="#71cedc" d="M-18 0H84V44Q84 107 20 107H-18Z"/><path fill="#ff9394" d="M294 -15H408V67H294Z"/><circle cx="84" cy="62" r="34" fill="#ffe000"/><path fill="#fff3ea" d="M286 23L336 108H236Z"/><path d="M84 30V94M52 62H116M61 39L107 85M61 85L107 39M252 81H320M268 54H304" fill="none"/><path fill="#e2f56c" d="M168 7L195 34L222 7L195 -20Z"/><path d="M143 91Q144 108 161 109Q144 110 143 127Q142 110 125 109Q142 108 143 91Z" fill="#13110f"/><path d="M354 113V139M341 126H367" stroke-width="4"/></g><path d="M15 128h64M15 141h64M15 154h64M317 12h57M317 25h57M317 38h57" fill="none" stroke="#13110f" stroke-width="3" stroke-dasharray="3 10"/></svg></div><div class="introCenter"><div class="splash"><div class="portrait" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><g stroke="#13110f" stroke-width="1.8" fill="#fff3ea" stroke-linejoin="round" stroke-linecap="round"><circle cx="40" cy="40" r="38"/><path fill="#13110f" d="M21 39Q20 21 40 20T59 39Q57 48 62 52Q70 62 56 62Q54 70 40 66Q29 71 23 62Q8 60 18 50Z"/><path d="M22 72Q25 59 40 59T58 72Q40 83 22 72Z"/><path d="M31 61Q40 73 49 61M35 56V61Q40 66 45 61V56M25 42Q18 39 21 46L26 48M55 42Q62 39 59 46L54 48"/><path d="M24 35L25 46Q26 58 40 59Q55 58 55 44V34Z"/><path fill="#13110f" d="M23 42L24 31H55V42L47 36L48 40L39 36L40 40L32 36Z"/><path d="M22 32Q22 16 40 16Q58 16 58 32Z"/><path d="M20 35Q17 26 25 26Q39 22 55 26Q62 26 60 35Q40 31 20 35Z"/><path stroke-width="1.3" d="M24 29V33M28 28V32M32 27V32M36 27V31M40 27V31M44 27V31M48 27V32M52 28V32M56 29V33M29 43L34 42M46 42L51 43M37 53Q40 55 43 53M32 69V74M48 69V74M36 16L33 12M39 16L39 9M42 16L45 11M44 16L50 14"/><path stroke-width="3" d="M32 46V48M48 46V48"/><path stroke="#fff3ea" stroke-width="1" d="M19 53Q16 59 23 59M23 51Q21 56 25 57M58 52Q62 56 56 58M28 60L26 58"/></g></svg><i class="logo"></i></div><strong>Hati</strong><p>ATE ON CALL</p><span class="motto">A family favor, already assigned.</span></div><button id="skip" onclick="go('guide')">Skip intro →</button></div><div class="art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="390" height="172" viewBox="0 0 390 172"><g transform="rotate(180 195 86)"><g stroke="#13110f" stroke-width="2.4" stroke-linejoin="round"><path fill="#e2f56c" d="M-18 0H84V44Q84 107 20 107H-18Z"/><path fill="#71cedc" d="M294 -15H408V67H294Z"/><circle cx="84" cy="62" r="34" fill="#ff9394"/><path fill="#fff3ea" d="M286 23L336 108H236Z"/><path d="M84 30V94M52 62H116M61 39L107 85M61 85L107 39M252 81H320M268 54H304" fill="none"/><path fill="#e2f56c" d="M168 7L195 34L222 7L195 -20Z"/><path d="M143 91Q144 108 161 109Q144 110 143 127Q142 110 125 109Q142 108 143 91Z" fill="#13110f"/><path d="M354 113V139M341 126H367" stroke-width="4"/></g><path d="M15 128h64M15 141h64M15 154h64M317 12h57M317 25h57M317 38h57" fill="none" stroke="#13110f" stroke-width="3" stroke-dasharray="3 10"/></g></svg></div>`;
 timer=setTimeout(()=>go('guide'),(noMotion||matchMedia('(prefers-reduced-motion: reduce)').matches)?0:2550)}
 if(page==='restart')html=`<span class="tag">New shift</span><h1>Start over?</h1><p>This clears the current requests, decisions and draft. Your reading preferences will stay in place.</p><button class="primary" onclick="go(restartFrom)">Keep my place</button><button class="secondary" onclick="reset()">Clear shift and restart</button>`;
-if(page==='guide')html=`<span class="tag">Hati · Quick guide</span><h1>You’re Mia, the eldest.</h1><p>${guideFrom?'The map shows the current errand. Your decisions stay in My shift while you check this guide.':'Three errands are coming your way. Your family has already picked you. What will you do?'}</p>
-<div class="note"><b>1 · Home</b><p>Read the family chat. Open the time estimate to see each step. Accept, split the task or decline without a penalty.</p></div>
-<div class="note"><b>2 · Rules</b><p>Switch from “Ate first” to “Ask everyone.” Who does the message still address?</p></div>
-<div class="note"><b>3 · My shift</b><p>Check your minutes. After lunch, choose “Hear Mia’s side” and try Mama’s role. After three responses, open your summary for the readings.</p></div>
-<button class="primary" onclick="guideFrom?go(guideFrom):next()">${guideFrom?'Return to where I was':'Start dispatch'} →</button>
-<button class="secondary" onclick="go('about')">Course notes & credits</button><details class="settings"><summary>Reading preferences</summary><label><input type="checkbox" onchange="togglePref('large',this.checked)" ${large?'checked':''}>Larger text</label><label><input type="checkbox" onchange="togglePref('noMotion',this.checked)" ${noMotion?'checked':''}>Skip animation on replay</label></details>`;
-
+if(page==='guide'){
+ const navHelp=`<p><b>Guide</b> explains the buttons. Return to where I was brings you back.</p>
+ <p><b>Home</b> opens the first unanswered request.</p>
+ <p><b>Rules</b> lets you choose between asking Ate first and asking everyone.</p>
+ <p><b>My shift</b> shows your responses and minutes. After three requests, open the summary for the course readings.</p>`;
+ const prefs=`<details class="settings"><summary>Reading preferences</summary><label><input type="checkbox" onchange="togglePref('large',this.checked)" ${large?'checked':''}>Larger text</label><label><input type="checkbox" onchange="togglePref('noMotion',this.checked)" ${noMotion?'checked':''}>Skip animation on replay</label></details>`;
+ if(guideFrom && tourStep===1)html=`<span class="tag">Quick guide</span><h1>What does this button do?</h1>
+ <button class="primary" onclick="go(guideFrom)">Return to where I was</button>
+ <details><summary>Getting around</summary>${navHelp}</details>
+ <details><summary>Answering a request</summary>
+ <p><b>What’s included?</b> shows the minutes behind each step.</p>
+ <p><b>Accept request</b> or <b>Volunteer</b> commits your time for the whole errand.</p>
+ <p><b>Split task</b> lets you pick a person for each step. <b>Save proposal</b> counts only your time. Nobody else has agreed yet.</p>
+ <p><b>Decline</b> or <b>Pass</b> keeps your time free without a penalty.</p></details>
+ <details><summary>After a decision</summary>
+ <p><b>Undo response</b> removes your latest answer and reopens that errand.</p>
+ <p><b>Compare your options</b> previews other outcomes. <b>Practice saying no</b> lets you try a private reply.</p>
+ <p><b>Hear Mia’s side</b> opens a memory after lunch. <b>Try Mama’s role</b> changes who asks for help.</p>
+ <p><b>Next request</b> continues the shift. <b>View shift summary</b> shows your totals after the third response.</p></details>
+ <button class="secondary" onclick="tour(2)">Practice the buttons</button>
+ <button class="secondary" onclick="go('about')">Course notes & credits</button>${prefs}`;
+ else {
+ html=guideFrom?'<span class="tag">Practice only</span>':'<span class="tag">Tutorial · '+tourStep+' of 3</span>';
+ if(tourStep===1)html+=`<h1>You’re Mia, the eldest.</h1><p>Mama wants you to bring your brother his lunch. The app has already assigned it to you because you’re Ate. You still get to decide.</p>
+ <div class="note"><b>Read the family chat</b><p>Find out who needs help and what they’re asking you to do.</p></div>
+ <div class="note"><b>Check the time</b><p>Open “What’s included?” to see how long each step takes.</p></div>
+ <p>Try a sample first. Practice won’t count toward your three requests.</p>
+ <button class="primary" onclick="tour(2)">Try the buttons →</button>
+ <button class="secondary" onclick="next()">Skip tutorial and start</button>`;
+ if(tourStep===2)html+=`<h1>Try a response</h1><p>Deliver Nico’s lunch. Packing takes 15 minutes, travel takes 20 and finding Nico takes 10.</p>
+ <div class="trial">${['Accept request','Split task','Decline'].map((name,k)=>'<button class="secondary" aria-pressed="false" onclick="previewChoice('+k+')">'+name+'</button>').join('')}</div>
+ <div class="note" id="outcome" role="status" aria-atomic="true">Choose a button to preview Mia’s time. Try as many as you like. Nothing here is saved.</div>
+ ${guideFrom?'<button class="primary" onclick="tour(1)">Back to button guide</button>':'<button class="primary" onclick="tour(3)">Next · Navigation →</button><button class="secondary" onclick="tour(1)">Back</button>'}`;
+ if(tourStep===3)html+=`<h1>Find your way</h1><p>Look for these four buttons in the navigation bar.</p><div class="note">${navHelp}</div><p>Your first decision starts on the next screen. No messages will be sent.</p>
+ <button class="primary" onclick="next()">Start simulation →</button><button class="secondary" onclick="tour(2)">Back</button>`;
+ html+=prefs;
+ }
+}
 if(page==='dispatch')html=finished?`<h1>Shift complete</h1><p>You responded to all three requests.</p>${nextBtn}<button class="secondary" onclick="reset()">Try another shift</button>`:`<div class="row"><span class="tag">${all?'Open to everyone':'Assigned to you'}</span><small>${i+1} of 3</small></div><h1>${title}</h1><div class="sub">${due} · ${all?'Any available family member can volunteer.':'The family picked you because you’re Ate.'}</div><div class="quote"><b>${who} · Family chat</b>“${msg}”</div><div class="stats"><div><b>${total()} min</b><small>Estimated</small></div><div><b>${km}</b><small>Distance</small></div><div><b>₱0</b><small>Task pay</small></div></div><div class="route"><div><b>${a}</b><small>Pickup</small></div><div><b>${b}</b><small>Drop-off</small></div></div><details><summary>What’s included in ${total()} min?</summary>${rows}</details><button class="primary" onclick="finish('Accepted')">${all?'Volunteer':'Accept request'} →</button><div class="buttons"><button onclick="edit()">Split task</button><button onclick="finish('Declined')">${all?'Pass':'Decline'}</button></div>`;
 if(page==='split')html=`${back}<h1>Split the work</h1><p>${title}</p><p class="sub">Choose who could take each step. If you keep all three, the app records an acceptance.</p>${tasks.map(([s,m],j)=>`<div class="row step"><label for="p${j}"><b>${s}</b><small>${m} min</small></label><select id="p${j}" onchange="split[${j}]=+this.value;document.querySelector('#my').innerHTML=plan()">${people.map((n,k)=>`<option value="${k}" ${split[j]===k?'selected':''}>${n}</option>`).join('')}</select></div>`).join('')}<div class="quote" id="my" aria-live="polite" aria-atomic="true">${plan()}</div><button class="primary" onclick="finish('Split proposed')">Save proposal</button><p class="sub">Simulation only. No messages will be sent.</p>`;
 if(page==='done')html=`<span class="tag">Request ${log.length} of 3</span><h1>${last.type}</h1><p>${title}</p><div class="quote"><strong class="big">${last.time} min</strong><br>of your time committed · ₱0 pay</div>${last.plan?tasks.map(([s,m],j)=>`<div class="row step"><span>${s}</span><b>${people[last.plan[j]]} · ${m} min</b></div>`).join(''):last.type==='Declined'?'<p>You kept the time free. No explanation or penalty.</p>':rows}<p class="sub">${last.rule==='Ate first'?'The app assigned you this errand before anyone checked your availability.':'This request was open to the whole family.'}</p>${last.i===0?'<button class="primary" onclick="memory()">Hear Mia’s side →</button>':''}<button class="secondary" onclick="showCompare()">Compare your options →</button>${nextBtn}<button class="link" onclick="go('rules')">Review dispatch rule</button><button class="link" onclick="let undone=log.pop();i=undone.i;if(undone.plan){draftIndex=i;split=undone.plan.slice()}go('dispatch')">Undo response</button>`;
