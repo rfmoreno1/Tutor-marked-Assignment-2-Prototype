@@ -1,6 +1,8 @@
 # Hati · Ate on Call
 
-[Play the Figma prototype](https://www.figma.com/proto/gIyuhtdljaFo9AYsSWfoiF/Hati?node-id=5-90&page-id=0%3A1&starting-point-node-id=5%3A90&scaling=scale-down) · [Open the editable design](https://www.figma.com/design/gIyuhtdljaFo9AYsSWfoiF?node-id=1-11)
+[Play the Figma prototype](https://www.figma.com/proto/gIyuhtdljaFo9AYsSWfoiF/Hati?node-id=5-90&page-id=0%3A1&starting-point-node-id=5%3A90&scaling=scale-down) · [Open the editable design](https://www.figma.com/design/gIyuhtdljaFo9AYsSWfoiF?node-id=9-638)
+
+The three-screen presentation board shows the new cream and yellow interface, custom line portrait and geometric launch screen. The standalone app embeds Jost font subsets under the SIL Open Font License, included in the HTML.
 
 Figma permissions apply. For the standalone three-request simulation, download [index.html](index.html) and open it in a browser. No build, account, location access or network connection is required to run it locally.
 
@@ -13,7 +15,7 @@ Figma permissions apply. For the standalone three-request simulation, download [
 
 5. Choose **Finish & read course notes** from any receipt. Explore the design, the two readings, and the references before replaying.
 
-The Figma walkthrough has 17 editable screens, 42 tap targets and two timed transitions. [Design source](figma/build.js) recreates the flow on an empty Figma Design page in the Figma MCP use_figma runtime with the Interactivity API. It is not a .fig binary. The browser version adds a full shift log, custom task splits and two additional requests. Open **My shift** after all three responses for the closing notes. The browser version skips the intro automatically when reduced motion is enabled.
+The Figma walkthrough has 17 editable screens, 62 tap targets and two timed transitions. [Design source](figma/build.js) recreates the flow on an empty Figma Design page in the Figma MCP use_figma runtime with the Interactivity API. It is not a .fig binary. The browser version adds a full shift log, custom task splits and two additional requests. Open **My shift** after all three responses for the closing notes. The browser version skips the intro automatically when reduced motion is enabled.
 
 ## MMS 111 · Units 3 and 4
 
