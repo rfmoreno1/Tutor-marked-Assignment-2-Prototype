@@ -6,14 +6,17 @@ const el={focus(){},setAttribute(){},removeAttribute(){},querySelector(){return 
 const document={body:{classList:{toggle(){}}},querySelector:()=>el,querySelectorAll:s=>s==='nav button'?[]:[el,el,el]};
 const window={scrollTo(){}},matchMedia=()=>({matches:false}),ResizeObserver=class{observe(){}};
 function tests(){
+ for(let [choice,time] of [['I’ll bring','45 minutes'],['I can’t','0 minutes']]){
+ reset();hit('Skip intro');assert.equal(page,'quick');hit('Read Mama');assert.equal(card.innerHTML.split('<button').length,3);hit(choice);assert(card.innerHTML.includes(time));hit('Why this matters');hit('Return to activity');assert(card.innerHTML.includes(time));assert.equal(log.length,0)}
+ reset();
  function hit(s){
  let btn=card.innerHTML.split('<button').slice(1).find(a=>a.split('</button>')[0].includes(s)&&a.includes('onclick'));
  assert(btn,page+' missing '+s);eval(btn.split('onclick="')[1].split('"')[0])}
- hit('Skip intro');assert.equal(page,'guide');hit('Try the buttons');
+ hit('Skip intro');hit('Read Mama');hit('I’ll bring');hit('Explore the full app');assert.equal(page,'guide');hit('Try the buttons');
  for(let [name,min] of [['Accept request',45],['Split task',15],['Decline',0]]){hit(name);assert(el.textContent.startsWith(min+' min'));assert.equal(log.length,0)}
  hit('Next · Navigation');hit('Back');hit('Back');hit('Try the buttons');hit('Next · Navigation');hit('Start simulation');assert.equal(page,'dispatch');assert.equal(log.length,0);
  for(let i=0;i<27;i++){
- reset();hit('Skip intro');hit('Skip tutorial');let expected=0;
+ reset();hit('Skip intro');hit('Read Mama');hit('I’ll bring');hit('Explore the full app');hit('Skip tutorial');let expected=0;
  for(let j=0;j<3;j++){
  let k=Math.floor(i/3**j)%3;
  if(k===0){expected+=total();hit('Accept request')}
@@ -26,7 +29,7 @@ function tests(){
  }
  assert(card.innerHTML.includes(expected+' min committed'));hit('Revisit the lunch');hit('Try Mama');hit('Ask the whole');hit('Return to My shift');assert.equal(page,'history');hit('Finish & read');hit('Explore the readings');hit('References & credits');hit('Replay from')
  }
- hit('Skip intro');hit('Skip tutorial');go('rules');hit('Ask everyone');hit('View pending');assert(card.innerHTML.includes('Open to everyone'));hit('Volunteer');hit('Undo response');assert.equal(log.length,0);
+ hit('Skip intro');hit('Read Mama');hit('I’ll bring');hit('Explore the full app');hit('Skip tutorial');go('rules');hit('Ask everyone');hit('View pending');assert(card.innerHTML.includes('Open to everyone'));hit('Volunteer');hit('Undo response');assert.equal(log.length,0);
  go('guide');hit('Return to where I was');assert.equal(page,'dispatch');assert(all);
  hit('Split task');split=[1,0,2];go('guide');hit('Practice the buttons');hit('Decline');hit('Back to button guide');hit('Course notes');hit('Quick guide');hit('Return to where I was');assert.equal(page,'split');assert.deepEqual(split,[1,0,2]);
  go('restart');hit('Keep my place');assert.equal(page,'split');hit('Save proposal');assert.equal(log[0].time,20);
