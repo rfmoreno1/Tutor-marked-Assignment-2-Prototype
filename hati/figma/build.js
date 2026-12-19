@@ -292,4 +292,40 @@ unique(f)}
 for(let f of frames.slice(8,11)){let c=f.children;c[5].characters='“Ate, ikaw na lang.”';c[6].characters='What would you put aside? A timer counts the trip. It can’t measure how hard it is to say no.'}
 
 }
+frames=page.children.filter(n=>n.type==='FRAME'&&n.width===390);
+{
+const scenes=[["MIA’S MEMORY   /   FICTION","Same missing lunch","“When I was Nico’s age, I left my lunch on the kitchen table, too.”",["THEN   /   MAMA TO MIA","“Kaya mo na ’yan, anak. Use your allowance for lunch today.”"],["TODAY   /   MAMA TO MIA","“Ate, naiwan ni Nico ang baon niya. Can you bring it to school?”"],["MIA","“I wanted him to eat. I just wished someone had come for me, too.”"]],["FAMILY CHAT   /   TRY BOTH","Now you’re Mama","Rewind to the moment before Mama sent the request. Which message would you put in the family chat?",["Ask Ate to arrange it","“Ate, kung busy ka, can you find someone to bring Nico’s lunch?”"],["Ask the whole family","“Sino ang may oras? I’ll check the replies and make sure Nico gets lunch.”"]],["ONE POSSIBLE OUTCOME","Ate still coordinates","Mia can stay in class, but her phone keeps lighting up.",["MIA   /   10:17 AM","“Pa, can you bring the lunch? I’ll send you the gate number.”"],["PAPA   /   10:22 AM","“Okay. Can you also tell Nico where to meet me?”"],["WHO FOLLOWED UP?","Papa makes the trip. Mia still finds a driver, sends directions and contacts Nico. None of that appears on her travel receipt."]],["ONE POSSIBLE OUTCOME","Mama follows up","Mia can decide whether she has time to answer.",["PAPA   /   10:17 AM","“I’m passing the school. I can take the lunch.”"],["NICO   /   10:22 AM","“I’ll meet Papa at the gate. I’ll set a reminder to pack my lunch tomorrow.”"],["WHO FOLLOWED UP?","Mama checks the replies. Nico takes a step toward preventing a repeat. Who could take the next turn so Mama gets a break, too?"]]];
+let family=scenes.map(([k,title,d,...parts],i)=>{
+let p=edge(box(page,'Family / '+title,465*i,5700,390,844,cream),cream,28,7);
+let a=header.createInstance();p.appendChild(a);a.x=0;a.y=0;
+label(p,k,22,106,346,14,'SemiBold');label(p,title,22,137,350,29,'SemiBold');label(p,d,22,188,346,17,'Regular');
+parts.forEach(([s,body],j)=>{let option=i===1,meta=j===2,y=option?300+159*j:[262,391,520][j];
+let q=edge(box(p,s,22,y,346,option?139:meta?153:112,cream),option?(j?sky:sun):meta?lime:cream,10,3);
+label(q,s,16,12,312,option?19:14,'SemiBold');label(q,body,16,option?48:39,314,option?17:16,'Regular')});
+if(i===1)label(p,'You can try both versions. Nothing is sent.',22,639,346,16,'Regular');
+return p});
+async function link(n,dest){
+let old=(await n.getInteractionsAsync()).find(r=>r.trigger.type==='ON_CLICK');let action=dest?{type:'NAVIGATE_TO',destinationId:dest.id,transition:{type:'INSTANT'}}:{type:'GO_BACK'};
+if(old)await n.replaceActionAsync({interactionId:old.id,index:0,action});else await n.createInteractionAsync({trigger:{type:'ON_CLICK'},actions:[action]})}
+async function action(p,s,y,dest,color){let b=edge(box(p,s,22,y,346,50,cream),color,8,3);label(b,s,0,13,346,17,'SemiBold','CENTER');await link(b,dest)}
+for(let f of frames.slice(8,11)){let btn=f.children.find(n=>n.name.startsWith('Finish'));btn.children[0].characters='Hear Mia’s side';btn.name='Hear Mia’s side';await link(btn,family[0])}
+for(let i of [13,21]){frames[i].children[7].characters='After your choice, hear Mia’s side and try writing the request from Mama’s perspective.'}
+await action(family[0],'Try Mama’s role',696,family[1],sun);
+await action(family[0],'Go to course notes',762,frames[14],cream);
+for(let i=0;i<2;i++)await link(family[1].children[i+4],family[2+i]);
+await action(family[1],'Read Mia’s memory again',696,family[0],cream);await action(family[1],'Go to course notes',762,frames[14],cream);
+for(let i of [2,3]){
+await action(family[i],'Try the other message',696,family[5-i],sky);
+await action(family[i],'Finish & read course notes',762,frames[14],sun)}
+frames[14].children[4].children[1].characters='Why is a daughter praised for managing alone, then expected to make sure her brother never has to?';
+frames[15].children[6].children[1].characters='If Mia stays home but arranges every step, whose work does the receipt miss?';
+frames.push(...family)
+}
+{
+for(let [j,p] of frames.slice(26,29).entries()){
+let head=p.children[0];let h=head.detachInstance();let parts=h.children;
+parts[0].remove();parts[1].characters='Santos family';parts[3].characters='Chat';parts[4].characters='Alternate scene';
+let badge=edge(box(h,'Family initials',18,13,56,56,sky),sky,28,0);label(badge,'SF',0,11,56,24,'Bold','CENTER')}
+for(let i of [13,21])frames[i].children[7].characters='After your choice, hear Mia’s side and try asking for help from Mama’s perspective.'
+}
 return {checked,createdNodeIds:[set.id,showcase.id,header.id,...frames.map(f=>f.id)]};
