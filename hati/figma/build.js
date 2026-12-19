@@ -328,4 +328,45 @@ parts[0].remove();parts[1].characters='Santos family';parts[3].characters='Chat'
 let badge=edge(box(h,'Family initials',18,13,56,56,sky),sky,28,0);label(badge,'SF',0,11,56,24,'Bold','CENTER')}
 for(let i of [13,21])frames[i].children[7].characters='After your choice, hear Mia’s side and try asking for help from Mama’s perspective.'
 }
+{
+let start=frames[13],help=frames[21],added=[];
+function fresh(name,i){let f=edge(box(page,name,465*(i%4),6650+938*Math.floor(i/4),390,844,cream),cream,28,7);let a=header.createInstance();f.appendChild(a);a.x=0;a.y=0;added.push(f);return f}
+let practice=['Choose','Accept','Split','Decline'].map((s,i)=>fresh('Tutorial 2 / '+s,i));
+let end=fresh('Tutorial 3 / Getting around',4),buttons=fresh('Guide / Request buttons',5),results=fresh('Guide / After a decision',6);
+for(let f of [start,help])for(let n of [...f.children].slice(1))n.remove();
+start.name='Tutorial 1 / Meet Mia';help.name='Guide / Button directory';
+function top(p,i,title,desc){
+label(p,i?'TUTORIAL    /    '+i+' OF 3':'QUICK GUIDE    /    BUTTONS',22,103,283,14,'SemiBold');
+if(i)for(let k=1;k<=3;k++)box(p,'Step '+k,268+35*(k-1),110,29,7,k<=i?black:'CFBFB4',3);
+label(p,title,22,141,346,29,'SemiBold');label(p,desc,22,193,345,17,'Regular')}
+function note(p,y,h,title,body,color=cream){let b=edge(box(p,title,22,y,346,h,color),color,9,3);label(b,title,15,12,316,18,'SemiBold');label(b,body,15,42,316,16,'Regular');return b}
+async function bind(b,to){await b.createInteractionAsync({trigger:{type:'ON_CLICK'},actions:[to?{type:'NAVIGATE_TO',destinationId:to.id,transition:{type:'INSTANT'}}:{type:'GO_BACK'}]})}
+async function btn(p,y,title,to,color=sun,x=22,w=346){let b=edge(box(p,title,x,y,w,52,color),color,8,3);label(b,title,0,14,w,17,'SemiBold','CENTER');await bind(b,to)}
+top(start,1,'You’re Mia, the eldest.','Mama wants you to bring your brother his lunch. The app has already assigned it to you. You still get to decide.');
+note(start,286,114,'Read the family chat','See who needs help and what they’re asking you to do.',sky);
+note(start,418,115,'Check the time','See time breakdown shows how long packing, travel and handover take.');
+note(start,551,106,'Try it first','Practice takes about a minute. Nothing you try here is saved.',lime);
+await btn(start,684,'Try the buttons',practice[0]);await btn(start,752,'Skip tutorial and start',frames[0],cream);
+let choices=['Accept request','Split the work','Decline'],explain=['Take all three steps yourself.','Offer to pack lunch and ask for help.','Leave the errand for someone else.'],feedback=['Practice only','45 min for Mia','15 min for Mia','0 min for Mia'],detail=['Try a button to see what changes. You can try all three.','You pack, travel and find Nico. In the simulation, this goes on your receipt.','You offer to pack. Someone still needs to volunteer for the 30-minute trip and handover.','You keep your time free. You can say no without giving a reason.'];
+for(let [j,p] of practice.entries()){
+top(p,2,'Try a response','Sample errand · Bring Nico his lunch. Choose a button to preview its effect.');
+for(let [k,s] of choices.entries()){let b=note(p,263+97*k,82,(j===k+1?'Selected · ':'')+s,explain[k],[sun,sky,red][k]);if(j!==k+1)await bind(b,practice[k+1]);else b.strokeWeight=4}
+note(p,567,117,feedback[j],detail[j],j?lime:cream);
+await btn(p,710,'Back',start,cream,22,105);await btn(p,710,'Next · Navigation',end,sun,139,229)}
+top(end,3,'Find your way','Use the three buttons at the bottom of the request screen.');
+note(end,269,107,'Guide','Look up a button, then return to the screen you left.');
+note(end,394,107,'Home','Return to the lunch request under your current rule.');
+note(end,519,123,'Rules','Switch from “Ate first” to “Ask everyone.” Volunteer means yes and Pass means no.',lime);
+label(end,'Your first decision starts on the next screen.',22,670,346,16,'Regular');
+await btn(end,743,'Back',practice[0],cream,22,105);await btn(end,743,'Start simulation',frames[0],sun,139,229);
+top(help,0,'What does this do?','Choose a topic below. Your current request and rule will stay in place.');
+note(help,270,110,'Home','Return to the request. Check the map and read the family message.');
+note(help,400,110,'Rules','Choose who gets asked first. Tap a rule to see the request under that setting.');
+await btn(help,550,'How to answer a request',buttons,sky);await btn(help,616,'What happens after I choose?',results,sky);await btn(help,746,'Return to where I was',null);
+top(buttons,0,'Request buttons','See time breakdown opens the list of steps behind the 45-minute estimate.');
+top(results,0,'After your choice','Your receipt shows how many minutes you offered. The app never contacts anyone.');
+for(let [p,list] of [[buttons,[['Accept request or Volunteer','Take the entire errand. The receipt shows 45 minutes of your time.'],['Split the work','Review the steps. Propose this split offers 15 minutes and asks for help with the remaining 30.'],['Decline or Pass','Keep your time free. You can explore other choices on the receipt.']]],[results,[['Compare your options','Preview another choice without changing your answer. Practice saying no tries a private reply.'],['Hear Mia’s side','Read her memory, then choose a message as Mama. Course notes lead to the readings.'],['Try again or Restart','Replay the request under the named rule to explore a different outcome.']]]]){
+for(let [j,[s,d]] of list.entries())note(p,265+j*149,131,s,d,j===1?lime:cream);await btn(p,745,'Back to button guide',null)}
+frames.push(...added)
+}
 return {checked,createdNodeIds:[set.id,showcase.id,header.id,...frames.map(f=>f.id)]};
