@@ -8,7 +8,7 @@ Figma permissions apply. For the standalone three-request simulation, download [
 
 ## Try the lunch delivery
 
-1. Watch the animated logo or choose **Skip intro**. Read the quick guide and tap **Start dispatch**. Mama asks Mia for a favor the app has already assigned to her.
+1. Watch the animated logo or choose **Skip intro**. Choose **Try the buttons**. Preview Accept, Split and Decline without recording a response. Choose **Next · Navigation**, then **Start simulation**. You can also skip the tutorial. During the shift, open **Guide** for button explanations and choose **Return to where I was** to resume. Mama asks Mia for a favor the app has already assigned to her.
 2. Open **See time breakdown**. Packing takes 15 minutes, travel takes 20 and finding Nico takes 10.
 3. Choose **Split the work** and propose the plan. Mia offers 15 minutes. Nobody has agreed to take the other 30 yet.
 4. Replay with **Ask everyone**. Compare the assignment label with the way Mama still addresses Mia. Try accepting or declining and compare the time receipts.
@@ -17,7 +17,7 @@ Figma permissions apply. For the standalone three-request simulation, download [
 6. Choose **Hear Mia’s side** on a lunch receipt. Compare two fictional memories and then switch to Mama’s role. Try both messages to see who finds a volunteer, checks replies and coordinates with Nico. This is an alternate scene. It does not overwrite your earlier response.
 7. Finish with the design notes, readings and references. The browser version also offers the lunch reflection in **My shift**.
 
-The Figma walkthrough has 29 editable screens, 94 tap targets, six hover transitions and two timed transitions. [Design source](figma/build.js) recreates the flow on an empty Figma Design page in the Figma MCP use_figma runtime with the Interactivity API. It is not a .fig binary. The browser version adds a full shift log, custom task splits and two additional requests. Open **My shift** after all three responses for the closing notes. The browser version skips the intro automatically when reduced motion is enabled.
+The Figma walkthrough has 36 editable screens, 118 tap targets, six hover transitions and two timed transitions. [Design source](figma/build.js) recreates the flow on an empty Figma Design page in the Figma MCP use_figma runtime with the Interactivity API. It is not a .fig binary. The browser version adds a full shift log, custom task splits and two additional requests. Open **My shift** after all three responses for the closing notes. The browser version skips the intro automatically when reduced motion is enabled.
 
 ## MMS 111 · Units 3 and 4
 
@@ -28,7 +28,7 @@ Jarrett’s (2016) analysis of unpaid digital participation inspired the family 
 
 ## Accessibility and testing
 
-The Figma walkthrough now opens the in-app guide as a separate screen with a return action. Its three scenario previews keep the original receipt accessible. Both reference cards open their source. The launch animation uses matching, uniquely named layers and a 1.65-second title hold. The phone flow was audited from the animated starting frame. All 29 frames were reachable and every tap target was at least 44 design pixels tall.
+The Figma walkthrough now opens the in-app guide as a separate screen with a return action. Its three scenario previews keep the original receipt accessible. Both reference cards open their source. The launch animation uses matching, uniquely named layers and a 1.65-second title hold. The phone flow was audited from the animated starting frame. All 36 frames were reachable and every tap target was at least 44 design pixels tall.
 
 The browser simulation keeps an unfinished split when you consult the guide. My shift compares the time requested with the minutes Mia committed. Restarting from the footer asks for confirmation.
 
