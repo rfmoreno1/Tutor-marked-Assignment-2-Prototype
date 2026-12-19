@@ -13,10 +13,10 @@ Figma permissions apply. For the standalone three-request simulation, download [
 3. Choose **Split the work** and propose the plan. Mia offers 15 minutes. Nobody has agreed to take the other 30 yet.
 4. Replay with **Ask everyone**. Compare the assignment label with the way Mama still addresses Mia. Try accepting or declining and compare the time receipts.
 
-5. On a receipt, select **Compare your options**. Check how much of the work still needs a volunteer. Choose **Practice saying no** and compare setting a boundary with explaining a conflict. Neither reply contacts anyone.
+5. On a receipt, select **Compare your options**. Tap a scenario to preview it, then return to the comparison or your original receipt. Choose **Practice saying no** and compare setting a boundary with explaining a conflict. Neither reply contacts anyone.
 6. Choose **Finish & read course notes** from any receipt. Explore the design, the two readings, and the references before replaying.
 
-The Figma walkthrough has 21 editable screens, 79 tap targets, six hover transitions and two timed transitions. [Design source](figma/build.js) recreates the flow on an empty Figma Design page in the Figma MCP use_figma runtime with the Interactivity API. It is not a .fig binary. The browser version adds a full shift log, custom task splits and two additional requests. Open **My shift** after all three responses for the closing notes. The browser version skips the intro automatically when reduced motion is enabled.
+The Figma walkthrough has 25 editable screens, 84 tap targets, six hover transitions and two timed transitions. [Design source](figma/build.js) recreates the flow on an empty Figma Design page in the Figma MCP use_figma runtime with the Interactivity API. It is not a .fig binary. The browser version adds a full shift log, custom task splits and two additional requests. Open **My shift** after all three responses for the closing notes. The browser version skips the intro automatically when reduced motion is enabled.
 
 ## MMS 111 · Units 3 and 4
 
@@ -27,9 +27,13 @@ Jarrett’s (2016) analysis of unpaid digital participation inspired the family 
 
 ## Accessibility and testing
 
+The Figma walkthrough now opens the in-app guide as a separate screen with a return action. Its three scenario previews keep the original receipt accessible. Both reference cards open their source. The launch animation uses matching, uniquely named layers and a 1.65-second title hold. The phone flow was audited from the animated starting frame. All 25 frames were reachable and every tap target was at least 44 design pixels tall.
+
+The browser simulation keeps an unfinished split when you consult the guide. My shift compares the time requested with the minutes Mia committed. Restarting from the footer asks for confirmation.
+
 The browser app uses native buttons, labeled selects, a skip link, a visible keyboard focus ring and current-page indicators. The Home, Guide, Rules and My shift buttons have rectangular hover states. The current item also has bold underlined text. On the guide, open **Reading preferences** for larger text or to skip the animated opening on replay. The operating system's reduced motion preference also skips the opening. These settings last for this session only.
 
-Run `node check.cjs` from this folder. It uses simulated DOM controls for 27 three-request decision paths, both private replies, shift totals, changing the dispatch rule, replay and undo. It checks specified color pairs with the relative luminance formula in [WCAG 2.2](https://www.w3.org/TR/WCAG22/). The test thresholds are 4.5:1 for normal text and 3:1 for controls and focus indicators.
+Run `node check.cjs` from this folder. It uses simulated DOM controls for 27 three-request decision paths, both private replies, shift totals, changing the dispatch rule, replay, undo, resuming from help, preserving a draft, all-self assignments and canceling a restart. It checks specified color pairs with the relative luminance formula in [WCAG 2.2](https://www.w3.org/TR/WCAG22/). The test thresholds are 4.5:1 for normal text and 3:1 for controls and focus indicators.
 
 | Text or indicator | Background | Ratio |
 | --- | --- | ---: |
