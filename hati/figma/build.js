@@ -86,4 +86,68 @@ if(!existing.length)await b.createInteractionAsync({trigger:{type:'ON_CLICK'},ac
 let found=await b.getInteractionsAsync();
 if(found.some(v=>v.trigger.type==='ON_CLICK'&&v.actions[0].type==='NAVIGATE_TO'&&v.actions[0].destinationId===dest&&v.actions[0].transition.type==='INSTANT'))checked++;
 }
-return {checked,createdNodeIds:[header.id,...frames.map(f=>f.id)]};
+const cream='FFF3EA',black='13110F',sun='FFE000',sky='71CEDC',lime='E2F56C',red='FF9394';
+for(let style of ['Regular','Medium','SemiBold','Bold','Italic'])await figma.loadFontAsync({family:'Jost',style});
+function label(p,s,x,y,w,z=16,style='Medium',align='LEFT'){let t=txt(p,s,x,y,w,z,black,0,align);t.fontName={family:'Jost',style};return t}
+function edge(n,c=cream,r=8,dy=4){n.fills=fill(c);n.cornerRadius=r;n.strokes=fill(black);n.strokeWeight=2;n.strokeAlign='INSIDE';if(dy)n.effects=[{type:'DROP_SHADOW',visible:true,color:{...fill(black)[0].color,a:1},offset:{x:2,y:dy},radius:0,spread:0,blendMode:'NORMAL'}];return n}
+function art(p,s,x,y,k,name){let v=figma.createNodeFromSvg(s);p.appendChild(v);if(k!==1)v.rescale(k);v.x=x;v.y=y;v.name=name;return v}
+const portrait="<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"80\" height=\"80\" viewBox=\"0 0 80 80\"><g stroke=\"#13110f\" stroke-width=\"1.8\" fill=\"#fff3ea\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"40\" cy=\"40\" r=\"38\"/><path fill=\"#13110f\" d=\"M21 39Q20 21 40 20T59 39Q57 48 62 52Q70 62 56 62Q54 70 40 66Q29 71 23 62Q8 60 18 50Z\"/><path d=\"M22 72Q25 59 40 59T58 72Q40 83 22 72Z\"/><path d=\"M31 61Q40 73 49 61M35 56V61Q40 66 45 61V56M25 42Q18 39 21 46L26 48M55 42Q62 39 59 46L54 48\"/><path d=\"M24 35L25 46Q26 58 40 59Q55 58 55 44V34Z\"/><path fill=\"#13110f\" d=\"M23 42L24 31H55V42L47 36L48 40L39 36L40 40L32 36Z\"/><path d=\"M22 32Q22 16 40 16Q58 16 58 32Z\"/><path d=\"M20 35Q17 26 25 26Q39 22 55 26Q62 26 60 35Q40 31 20 35Z\"/><path stroke-width=\"1.3\" d=\"M24 29V33M28 28V32M32 27V32M36 27V31M40 27V31M44 27V31M48 27V32M52 28V32M56 29V33M29 43L34 42M46 42L51 43M37 53Q40 55 43 53M32 69V74M48 69V74M36 16L33 12M39 16L39 9M42 16L45 11M44 16L50 14\"/><path stroke-width=\"3\" d=\"M32 46V48M48 46V48\"/><path stroke=\"#fff3ea\" stroke-width=\"1\" d=\"M19 53Q16 59 23 59M23 51Q21 56 25 57M58 52Q62 56 56 58M28 60L26 58\"/></g></svg>",topArt="<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"390\" height=\"222\" viewBox=\"0 0 390 222\"><path fill=\"#ffbb00\" d=\"M0 34h134v43H0z\"/><path fill=\"#7888fd\" d=\"M88 153L179 53L257 153Z\"/><path fill=\"#ff5860\" d=\"M328 58H355V211H328Z\"/><g stroke=\"#13110f\" stroke-width=\"2\" fill=\"none\"><path d=\"M14 42H113M14 58H113M14 74H113M23 22V100M46 22V100M69 22V100M92 22V100M274 182H390M341 107V222\"/><rect x=\"172\" y=\"32\" width=\"92\" height=\"92\" fill=\"#8aca4e\"/><path d=\"M30 151H115M64 151L38 188L53 210H75L90 188Z M64 151V182\" stroke-width=\"4\"/><circle cx=\"64\" cy=\"186\" r=\"6\"/><path fill=\"#fff3ea\" stroke-width=\"3\" d=\"M24 144h14v14H24zM106 144h14v14H106zM167 27h10v10H167zM259 27h10v10H259zM167 119h10v10H167zM259 119h10v10H259z\"/></g></svg>",lowArt="<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"390\" height=\"220\" viewBox=\"0 0 390 220\"><path fill=\"#6dccdb\" d=\"M66 70H275V147H66Z\"/><path fill=\"#ff5860\" d=\"M287 103a48 48 0 0 0 0 96Z\"/><path stroke=\"#121212\" stroke-width=\"4\" fill=\"none\" d=\"M230 12L176 95H281ZM48 183H234M55 220Q140 142 220 220\"/><path fill=\"#fff3ea\" stroke=\"#111\" stroke-width=\"4\" d=\"M40 174h18v18H40zM225 174h18v18H225z\"/><circle cx=\"142\" cy=\"183\" r=\"10\" fill=\"#fff3ea\" stroke=\"#111\" stroke-width=\"4\"/><path fill=\"#ffbb00\" d=\"M329 160h22v22h-22z\"/><path stroke=\"#111\" stroke-width=\"2\" d=\"M311 171h58M340 142v58\"/><path stroke=\"#111\" stroke-width=\"3\" stroke-dasharray=\"3 12\" d=\"M10 37H130M10 52H130M10 67H130M10 82H130M10 97H130M10 112H130\"/></svg>";
+for(let n of [...header.children])n.remove();
+header.fills=fill(cream);art(header,portrait,11,6,.78,'Mia / illustrated profile');
+label(header,'Mia Santos',85,5,162,19,'SemiBold');box(header,'Highlighter',84,33,63,20,lime,12);label(header,'@Ate',91,31,56,16,'SemiBold');label(header,'Family dispatch',85,53,190,13);
+let icon=box(header,'Hati',291,23,81,29,sky,20);label(icon,'✦  Hati',0,2,81,17,'SemiBold','CENTER');
+for(let [i,p] of frames.entries()){
+edge(p,cream,28,7);
+function styleTree(n){
+if(n.type==='INSTANCE'||n.name==='Route • 1.8 km')return;
+if(n.type==='TEXT'){
+let ital=n.characters.includes('). ')&&i===16;let st=n.fontName.style;
+n.fontName={family:'Jost',style:st==='Bold'?'SemiBold':st==='Semi Bold'?'Medium':'Regular'};n.fills=fill(black);n.lineHeight={unit:'PIXELS',value:Math.round(n.fontSize*1.19)};
+if(ital)n.setRangeFontName(n.characters.indexOf('). ')+3,n.characters.lastIndexOf('. '),{family:'Jost',style:'Italic'});
+return}
+if(n.type!=='FRAME')return;
+if(n.name==='Mark'){edge(n,sun,17,5);for(let v of n.findAll(o=>o.type==='VECTOR'))v.fills=fill(black);return}
+if(n.name==='Sampaguita Village'){n.fills=fill('F6E8DC')}
+else if(n.name==='Lunch dispatch'){edge(n,cream,10,4)}
+else if(n.name==='Handle')n.fills=fill(black)
+else if(n.name==='Assignment'||n.name==='Step')n.fills=fill(lime)
+else if(n.name==='Family chat')edge(n,'FFF9F4',8,0)
+else if(n.name==='Time receipt')edge(n,sky,9,5)
+else if(n.name==='Home'||n.name==='Nico’s school')edge(n,n.name==='Home'?lime:sun,6,2)
+else if(n.name==='Everyone'||n.name==='Ate')edge(n,n.children[1].characters==='Current'?lime:cream,9,4)
+else if(n.height<=54){let color=/Decline|Pass/.test(n.name)?red:/Split|Ask everyone|Rules|breakdown/.test(n.name)?sky:/Back|Restart|Quick guide|Skip intro/.test(n.name)?cream:sun;edge(n,color,8,3)}
+else edge(n,/family$|rule$|privacy$/.test(n.name)?lime:cream,9,3);
+for(let c of n.children)styleTree(c)}
+for(let n of p.children)styleTree(n);
+if(i===11||i===12){
+art(p,topArt,0,0,1,'Shapes / top');art(p,lowArt,0,624,1,'Shapes / bottom');let sk=p.children.find(n=>n.name.includes('Skip intro'));sk.y=549;
+let a=art(p,portrait,146,225,1.22,'Mia');a.opacity=i===11?0:1;
+let m=p.children.find(n=>n.name==='Mark');if(i===12){m.rescale(.52);m.x=222;m.y=283}
+let title=p.children.find(n=>n.name==='Hati');title.y=345;
+p.children.find(n=>n.name==='ATE ON CALL').y=422;
+let sub=label(p,'A family favor, already assigned.',20,480,350,19,'Medium','CENTER');sub.opacity=i===11?0:1
+}
+if(i<2){
+let map=p.children[1];map.x=14;map.y=83;map.rescale(360/390);map.resize(360,182);edge(map,'FFEED8',9,2);
+let q=p.children[2];q.rescale(360/390);q.x=14;q.y=254;q.resize(360,501);
+let chat=q.children.find(n=>n.name==='Family chat');chat.children[0].characters='MAMA   /   10:15 AM';
+let stats=q.children.filter(n=>n.type==='TEXT'&&n.y>270&&n.y<312);for(let [k,n] of stats.entries()){n.textAlignHorizontal='CENTER';n.x=18+(k%3)*110;n.resize(100,1);if(k<3){let tile=edge(box(q,'Metric',n.x,n.y-5,100,34,cream),cream,6,2);q.insertChild(0,tile)}else n.y+=5}
+}
+if(i>=2&&i<8){for(let n of p.children){if(n.y>=690)n.y-=66;else if(n.y>=610)n.y-=25}}
+}
+const navLinks=[];
+for(let [i,p] of frames.slice(0,8).entries()){
+let bar=edge(box(p,'Navigation',14,773,360,53,cream),cream,27,3);
+let selected=i===2||i===3?2:1;
+for(let j=0;j<3;j++){let item=box(bar,['Guide','Dispatch','Rules'][j],7+j*115,4,115,45,cream,22);
+item.fills=[];if(selected===j){let sw=box(item,'Marker',19,17,79,19,sun,9);sw.rotation=-6;let sw2=box(item,'Marker',26,8,64,17,sun,9);sw2.rotation=-10}
+art(item,'<svg width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path fill="#13110f" fill-rule="evenodd" d="'+['M1 3H8L10 5L12 3H19V17H12L10 19L8 17H1ZM9 6V16H11V6Z','M0 10L10 1L20 10H17V18H12V12H8V18H3V10Z','M1 4H19V6H1ZM1 14H19V16H1ZM4 2H9V8H4ZM11 12H16V18H11Z'][j]+'"/></svg>',48,1,.9,'Icon');
+label(item,item.name,0,21,115,14,'Medium','CENTER');let d=[13,i%2,2+i%2][j];if(d!==i)navLinks.push([item,d])}}
+for(let [b,d] of navLinks){if(!(await b.getInteractionsAsync()).length)await b.createInteractionAsync({trigger:{type:'ON_CLICK'},actions:[{type:'NAVIGATE_TO',destinationId:frames[d].id,transition:{type:'INSTANT'}}]})}
+for(let p of frames.slice(0,2)){let q=p.children.find(n=>n.name==='Lunch dispatch');let tiles=q.children.filter(n=>n.name==='Metric');for(let [i,k] of ['1.8 km','45 min','₱0','Distance','Total time','Task pay'].entries()){let n=q.children.find(v=>v.name===k);n.x=18+i%3*110;n.y=i<3?279:311;if(i<3){tiles[i].x=n.x;tiles[i].y=274}}}
+for(let p of frames.slice(4,8)){for(let n of p.children)if(n.type==='TEXT'&&n.y===591)n.y=597}
+let showcase=box(page,'Hati  /  Three-screen showcase',-1590,-1100,1420,1060,'FFBD05');
+let lines='';for(let y=5;y<1060;y+=25)lines+='M0 '+y+'h1420';
+let dots=figma.createNodeFromSvg('<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="1060"><path stroke="#453821" stroke-width="3" stroke-dasharray="3 22" d="'+lines+'"/></svg>');showcase.appendChild(dots);dots.x=0;dots.y=0;dots.name='Dot grid';
+for(let [i,j] of [0,12,2].entries()){let copy=frames[j].clone();showcase.appendChild(copy);copy.x=68+447*i;copy.y=i===1?55:148;for(let n of [copy,...copy.findAll(v=>v.type==='FRAME')]){for(let entry of await n.getInteractionsAsync())await n.removeInteractionAsync({interactionId:entry.id})}}
+return {checked,createdNodeIds:[showcase.id,header.id,...frames.map(f=>f.id)]};
